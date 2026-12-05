@@ -13,10 +13,10 @@ async function changePassword(c: Ctx): Promise<any> {
   ($.changePasswordObj = (await B.newObject(c, "User", [])));
   ($.result = (await B.method(c, $.changePasswordObj, "changePassword", [$.password, $.user_id])));
   if (!P.eq($.result, 0)) {
-    (await B.fn(c, "header", ["Location:../change_password.php?auth=s"]));
+    (await B.fn(c, "header", ["Location:../change_password?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../change_password.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../change_password?auth=f"]));
     c.exit();
   }
 }
@@ -40,10 +40,10 @@ async function addCategory(c: Ctx): Promise<any> {
     }
   }
   if ((!P.eq($.addCategory, 0) || !P.eq($.addCategory, ""))) {
-    (await B.fn(c, "header", ["Location:../add_category.php?auth=s"]));
+    (await B.fn(c, "header", ["Location:../add_category?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../add_category.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../add_category?auth=f"]));
     c.exit();
   }
 }
@@ -74,10 +74,10 @@ async function addCommittees(c: Ctx): Promise<any> {
     }
   }
   if ((!P.eq($.addCommittees, 0) || !P.eq($.addCommittees, ""))) {
-    (await B.fn(c, "header", ["Location:../add_member_list.php?auth=s"]));
+    (await B.fn(c, "header", ["Location:../add_member_list?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../add_member_list.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../add_member_list?auth=f"]));
     c.exit();
   }
 }
@@ -101,10 +101,10 @@ async function addScrollingHeading(c: Ctx): Promise<any> {
     }
   }
   if ((!P.eq($.addScrollingHeading, 0) || !P.eq($.addScrollingHeading, ""))) {
-    (await B.fn(c, "header", ["Location:../add_scrolling_heading.php?auth=s"]));
+    (await B.fn(c, "header", ["Location:../add_scrolling_heading?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../add_scrolling_heading.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../add_scrolling_heading?auth=f"]));
     c.exit();
   }
 }
@@ -132,10 +132,10 @@ async function addState(c: Ctx): Promise<any> {
     }
   }
   if ((!P.eq($.addState, 0) || !P.eq($.addState, ""))) {
-    (await B.fn(c, "header", ["Location:../add_state.php?auth=s"]));
+    (await B.fn(c, "header", ["Location:../add_state?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../add_state.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../add_state?auth=f"]));
     c.exit();
   }
 }
@@ -161,10 +161,10 @@ async function addDistrictAssociation(c: Ctx): Promise<any> {
   ($.addDistrictAssociationObj = (await B.newObject(c, "User", [])));
   ($.addDistrictAssociation = (await B.method(c, $.addDistrictAssociationObj, "addDistrictAssociation", [$.district_secretary_whatups_number, $.district_chief_whatups_number, $.district_master_id, $.user_id, $.district_association_name, $.state_master_id, $.district_charter_no, $.district_charter_no_date, $.district_chief_commissioner_name, $.district_chief_commissioner_mobile, $.district_secretary_name, $.district_secretary_mobile, $.district_chief_commissioner_address, $.district_secretary_address, $.created_date, $.status])));
   if ((!P.eq($.addDistrictAssociation, 0) || !P.eq($.addDistrictAssociation, ""))) {
-    (await B.fn(c, "header", ["Location:../add_district_association_master.php?auth=s"]));
+    (await B.fn(c, "header", ["Location:../add_district_association_master?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../add_district_association_master.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../add_district_association_master?auth=f"]));
     c.exit();
   }
 }
@@ -190,10 +190,10 @@ async function addDistrict(c: Ctx): Promise<any> {
     }
   }
   if ((!P.eq($.addDistrict, 0) || !P.eq($.addDistrict, ""))) {
-    (await B.fn(c, "header", ["Location:../add_district.php?auth=s"]));
+    (await B.fn(c, "header", ["Location:../add_district?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../add_district.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../add_district?auth=f"]));
     c.exit();
   }
 }
@@ -208,10 +208,10 @@ async function addCity(c: Ctx): Promise<any> {
   ($.addCityObj = (await B.newObject(c, "User", [])));
   ($.addCity = (await B.method(c, $.addCityObj, "addCity", [$.state_master_id, $.district_master_id, $.city_name, $.created_date, $.status])));
   if ((!P.eq($.addCity, 0) || !P.eq($.addCity, ""))) {
-    (await B.fn(c, "header", ["Location:../add_city.php?auth=s"]));
+    (await B.fn(c, "header", ["Location:../add_city?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../add_city.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../add_city?auth=f"]));
     c.exit();
   }
 }
@@ -249,10 +249,10 @@ async function addEvent(c: Ctx): Promise<any> {
   ($.status = "yes");
   ($.addEvent = (await B.method(c, $.addEventObj, "addEvent", [$.district_association_master_id, $.local_association_master_id, $.event_price, $.event_name, $.event_description, $.event_start_date, $.event_end_date, $.state_master_id, $.event_venue, $.user_id, $.latitude, $.longitude, $.created_date, $.status])));
   if ((!P.eq($.addEvent, 0) || !P.eq($.addEvent, ""))) {
-    (await B.fn(c, "header", ["Location:../add_event.php?auth=s"]));
+    (await B.fn(c, "header", ["Location:../add_event?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../add_event.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../add_event?auth=f"]));
     c.exit();
   }
 }
@@ -268,10 +268,10 @@ async function addEventAttendence(c: Ctx): Promise<any> {
   ($.addEventAttendenceObj = (await B.newObject(c, "User", [])));
   ($.addEventAttendence = (await B.method(c, $.addEventAttendenceObj, "addEventAttendence", [$.paid_amount, $.event_master_id, $.member_details_id, $.user_id, $.created_date, $.status])));
   if ((!P.eq($.addEventAttendence, 0) || !P.eq($.addEventAttendence, ""))) {
-    (await B.fn(c, "header", [P.cat("Location:../add_successfuly.php?auth=s&event_master_id=", $.event_master_id, "&member_details_id=", $.member_details_id)]));
+    (await B.fn(c, "header", [P.cat("Location:../add_successfuly?auth=s&event_master_id=", $.event_master_id, "&member_details_id=", $.member_details_id)]));
     c.exit();
   } else {
-    (await B.fn(c, "header", [P.cat("Location:../add_event_attendence.php?auth=f&event_master_id=", $.event_master_id)]));
+    (await B.fn(c, "header", [P.cat("Location:../add_event_attendence?auth=f&event_master_id=", $.event_master_id)]));
     c.exit();
   }
 }
@@ -302,7 +302,7 @@ async function addSchoolMaster(c: Ctx): Promise<any> {
   ($.addSchoolMasterObj = (await B.newObject(c, "User", [])));
   ($.fetchSchoolBYContactNumber = (await B.method(c, $.addSchoolMasterObj, "fetchSchoolBYContactNumber", [$.contact_number])));
   if ((P.cmp(P.count($.fetchSchoolBYContactNumber), 0) > 0)) {
-    (await B.fn(c, "header", ["Location:../add_school.php?auth=d"]));
+    (await B.fn(c, "header", ["Location:../add_school?auth=d"]));
     c.exit();
   }
   if (P.eq($.role, "super_admin")) {
@@ -325,10 +325,10 @@ async function addSchoolMaster(c: Ctx): Promise<any> {
       ($.school_status = "no");
     }
     ($.addUserSchool = (await B.method(c, $.addSchoolMasterObj, "addUserSchool", [$.school_master_id, $.school_role, $.school_name, $.password, $.contact_number, $.email_id, $.created_date, $.school_status])));
-    (await B.fn(c, "header", ["Location:../add_school.php?auth=s"]));
+    (await B.fn(c, "header", ["Location:../add_school?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../add_school.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../add_school?auth=f"]));
     c.exit();
   }
 }
@@ -342,10 +342,10 @@ async function updateApprovalExamByLocalAssociation(c: Ctx): Promise<any> {
   ($.updateApprovalExamByLocalAssociationObj = (await B.newObject(c, "User", [])));
   ($.updateApprovalExamByLocalAssociation = (await B.method(c, $.updateApprovalExamByLocalAssociationObj, "updateApprovalExamByLocalAssociation", [$.la_approval_timestamp, $.member_exam_approval_id, $.la_user_id, $.la_approval])));
   if ((!P.eq($.updateApprovalExamByLocalAssociation, 0) || !P.eq($.updateApprovalExamByLocalAssociation, ""))) {
-    (await B.fn(c, "header", ["Location: ../approval_member_exam.php?auth=ss"]));
+    (await B.fn(c, "header", ["Location: ../approval_member_exam?auth=ss"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../approval_member_exam.php?auth=sf"]));
+    (await B.fn(c, "header", ["Location:../approval_member_exam?auth=sf"]));
     c.exit();
   }
 }
@@ -361,10 +361,10 @@ async function updateApprovalExamBySuperAdmin(c: Ctx): Promise<any> {
   ($.updateApprovalExamBySuperAdmin = (await B.method(c, $.updateApprovalExamBySuperAdminObj, "updateApprovalExamBySuperAdmin", [$.member_exam_approval_id, $.state_user_id, $.state_approval, $.state_approval_timestamp])));
   if ((!P.eq($.updateApprovalExamBySuperAdmin, 0) || !P.eq($.updateApprovalExamBySuperAdmin, ""))) {
     ($.updateMemberAchievementActive = (await B.method(c, $.updateApprovalExamBySuperAdminObj, "updateMemberAchievementActive", [$.member_achievement_id])));
-    (await B.fn(c, "header", ["Location: ../approval_member_exam.php?auth=ss"]));
+    (await B.fn(c, "header", ["Location: ../approval_member_exam?auth=ss"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../approval_member_exam.php?auth=sf"]));
+    (await B.fn(c, "header", ["Location:../approval_member_exam?auth=sf"]));
     c.exit();
   }
 }
@@ -378,10 +378,10 @@ async function updateApprovalBadgesByLocalAssociation(c: Ctx): Promise<any> {
   ($.updateApprovalBadgesByLocalAssociationObj = (await B.newObject(c, "User", [])));
   ($.updateApprovalBadgesByLocalAssociation = (await B.method(c, $.updateApprovalBadgesByLocalAssociationObj, "updateApprovalBadgesByLocalAssociation", [$.la_approval, $.la_user_id, $.la_approval_timestamp, $.member_badge_id])));
   if ((!P.eq($.updateApprovalBadgesByLocalAssociation, 0) || !P.eq($.updateApprovalBadgesByLocalAssociation, ""))) {
-    (await B.fn(c, "header", ["Location: ../approval_member_badges.php?auth=sbs"]));
+    (await B.fn(c, "header", ["Location: ../approval_member_badges?auth=sbs"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../approval_member_badges.php?auth=sbf"]));
+    (await B.fn(c, "header", ["Location:../approval_member_badges?auth=sbf"]));
     c.exit();
   }
 }
@@ -395,10 +395,10 @@ async function updateApprovalBadgesByDistrictAssociation(c: Ctx): Promise<any> {
   ($.updateApprovalBadgesByDistrictAssociationObj = (await B.newObject(c, "User", [])));
   ($.updateApprovalBadgesByDistrictAssociation = (await B.method(c, $.updateApprovalBadgesByDistrictAssociationObj, "updateApprovalBadgesByDistrictAssociation", [$.da_approval, $.da_user_id, $.da_approval_timestamp, $.member_badge_id])));
   if ((!P.eq($.updateApprovalBadgesByDistrictAssociation, 0) || !P.eq($.updateApprovalBadgesByDistrictAssociation, ""))) {
-    (await B.fn(c, "header", ["Location: ../approval_member_badges.php?auth=sbs"]));
+    (await B.fn(c, "header", ["Location: ../approval_member_badges?auth=sbs"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../approval_member_badges.php?auth=sbf"]));
+    (await B.fn(c, "header", ["Location:../approval_member_badges?auth=sbf"]));
     c.exit();
   }
 }
@@ -412,10 +412,10 @@ async function updateApprovalAchievementByDistrictAssociation(c: Ctx): Promise<a
   ($.updateApprovalAchievementByDistrictAssociationObj = (await B.newObject(c, "User", [])));
   ($.updateApprovalAchievementByDistrictAssociation = (await B.method(c, $.updateApprovalAchievementByDistrictAssociationObj, "updateApprovalAchievementByDistrictAssociation", [$.da_approval, $.member_achievement_id, $.da_user_id, $.da_approval_timestamp])));
   if ((!P.eq($.updateApprovalAchievementByDistrictAssociation, 0) || !P.eq($.updateApprovalAchievementByDistrictAssociation, ""))) {
-    (await B.fn(c, "header", ["Location: ../dashboard.php?auth=das"]));
+    (await B.fn(c, "header", ["Location: ../dashboard?auth=das"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../dashboard.php?auth=daf"]));
+    (await B.fn(c, "header", ["Location:../dashboard?auth=daf"]));
     c.exit();
   }
 }
@@ -429,10 +429,10 @@ async function updateApprovalAchievementByLocalAssociation(c: Ctx): Promise<any>
   ($.updateApprovalAchievementByLocalAssociationObj = (await B.newObject(c, "User", [])));
   ($.updateApprovalAchievementByLocalAssociation = (await B.method(c, $.updateApprovalAchievementByLocalAssociationObj, "updateApprovalAchievementByLocalAssociation", [$.la_approval, $.member_achievement_id, $.la_user_id, $.la_approval_timestamp])));
   if ((!P.eq($.updateApprovalAchievementByLocalAssociation, 0) || !P.eq($.updateApprovalAchievementByLocalAssociation, ""))) {
-    (await B.fn(c, "header", ["Location: ../dashboard.php?auth=las"]));
+    (await B.fn(c, "header", ["Location: ../dashboard?auth=las"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../dashboard.php?auth=laf"]));
+    (await B.fn(c, "header", ["Location:../dashboard?auth=laf"]));
     c.exit();
   }
 }
@@ -445,10 +445,10 @@ async function rejectAchievementBYDA(c: Ctx): Promise<any> {
   ($.rejectAchievementBYDAObj = (await B.newObject(c, "User", [])));
   ($.rejectAchievementBYDA = (await B.method(c, $.rejectAchievementBYDAObj, "rejectAchievementBYDA", [$.da_reject_reason, $.member_achievement_id, $.da_user_id])));
   if ((!P.eq($.rejectAchievementBYDA, 0) || !P.eq($.rejectAchievementBYDA, ""))) {
-    (await B.fn(c, "header", ["Location: ../dashboard.php?auth=rsad"]));
+    (await B.fn(c, "header", ["Location: ../dashboard?auth=rsad"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location: ../dashboard.php?auth=rfad"]));
+    (await B.fn(c, "header", ["Location: ../dashboard?auth=rfad"]));
     c.exit();
   }
 }
@@ -463,10 +463,10 @@ async function updateApprovalBadgeBySuperAdmin(c: Ctx): Promise<any> {
   ($.updateApprovalBadgeBySuperAdmin = (await B.method(c, $.updateApprovalBadgeBySuperAdminObj, "updateApprovalBadgeBySuperAdmin", [$.member_badge_id, $.state_user_id, $.state_approval, $.state_approval_timestamp])));
   if ((!P.eq($.updateApprovalBadgeBySuperAdmin, 0) || !P.eq($.updateApprovalBadgeBySuperAdmin, ""))) {
     ($.updateMemberBadgeActive = (await B.method(c, $.updateApprovalBadgeBySuperAdminObj, "updateMemberBadgeActive", [$.member_badge_id])));
-    (await B.fn(c, "header", ["Location: ../approval_member_badges.php?auth=sbs"]));
+    (await B.fn(c, "header", ["Location: ../approval_member_badges?auth=sbs"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../approval_member_badges.php?auth=sbf"]));
+    (await B.fn(c, "header", ["Location:../approval_member_badges?auth=sbf"]));
     c.exit();
   }
 }
@@ -481,10 +481,10 @@ async function updateApprovalAchievementBySuperAdmin(c: Ctx): Promise<any> {
   ($.updateApprovalAchievementBySuperAdmin = (await B.method(c, $.updateApprovalAchievementBySuperAdminObj, "updateApprovalAchievementBySuperAdmin", [$.member_achievement_id, $.state_user_id, $.state_approval_timestamp, $.state_approval])));
   if ((!P.eq($.updateApprovalAchievementBySuperAdmin, 0) || !P.eq($.updateApprovalAchievementBySuperAdmin, ""))) {
     ($.updateMemberAchievementActive = (await B.method(c, $.updateApprovalAchievementBySuperAdminObj, "updateMemberAchievementActive", [$.member_achievement_id])));
-    (await B.fn(c, "header", ["Location: ../dashboard.php?auth=sas"]));
+    (await B.fn(c, "header", ["Location: ../dashboard?auth=sas"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../dashboard.php?auth=saf"]));
+    (await B.fn(c, "header", ["Location:../dashboard?auth=saf"]));
     c.exit();
   }
 }
@@ -498,10 +498,10 @@ async function updateApprovalSchoolByDistrictAssociation(c: Ctx): Promise<any> {
   ($.updateApprovalSchoolByDistrictAssociationObj = (await B.newObject(c, "User", [])));
   ($.updateApprovalSchoolByDistrictAssociation = (await B.method(c, $.updateApprovalSchoolByDistrictAssociationObj, "updateApprovalSchoolByDistrictAssociation", [$.school_master_id, $.da_user_id, $.da_approval, $.da_approval_timestamp])));
   if ((!P.eq($.updateApprovalSchoolByDistrictAssociation, 0) || !P.eq($.updateApprovalSchoolByDistrictAssociation, ""))) {
-    (await B.fn(c, "header", ["Location: ../approval_school.php?auth=as"]));
+    (await B.fn(c, "header", ["Location: ../approval_school?auth=as"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../approval_school.php?auth=af"]));
+    (await B.fn(c, "header", ["Location:../approval_school?auth=af"]));
     c.exit();
   }
 }
@@ -516,10 +516,10 @@ async function updateApprovalSchoolBystate(c: Ctx): Promise<any> {
   ($.updateApprovalSchoolBystate = (await B.method(c, $.updateApprovalSchoolBystateObj, "updateApprovalSchoolBystate", [$.school_master_id, $.state_user_id, $.state_approval, $.state_approval_timestamp])));
   if ((!P.eq($.updateApprovalSchoolBystate, 0) || !P.eq($.updateApprovalSchoolBystate, ""))) {
     ($.updateSchoolUser = (await B.method(c, $.updateApprovalSchoolBystateObj, "updateSchoolUser", [$.school_master_id])));
-    (await B.fn(c, "header", ["Location: ../approval_school.php?auth=as"]));
+    (await B.fn(c, "header", ["Location: ../approval_school?auth=as"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../approval_school.php?auth=af"]));
+    (await B.fn(c, "header", ["Location:../approval_school?auth=af"]));
     c.exit();
   }
 }
@@ -533,10 +533,10 @@ async function UpdateapprovalMemberBYLA(c: Ctx): Promise<any> {
   ($.UpdateapprovalMemberBYLAObj = (await B.newObject(c, "User", [])));
   ($.UpdateapprovalMemberBYLA = (await B.method(c, $.UpdateapprovalMemberBYLAObj, "UpdateapprovalMemberBYLA", [$.member_details_id, $.la_user_id, $.la_approval, $.la_approval_timestamp])));
   if ((!P.eq($.UpdateapprovalMemberBYLA, 0) || !P.eq($.UpdateapprovalMemberBYLA, ""))) {
-    (await B.fn(c, "header", ["Location: ../approval_member.php?auth=s"]));
+    (await B.fn(c, "header", ["Location: ../approval_member?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../approval_member.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../approval_member?auth=f"]));
     c.exit();
   }
 }
@@ -550,10 +550,10 @@ async function UpdateapprovalMemberBYDA(c: Ctx): Promise<any> {
   ($.UpdateapprovalMemberBYDAObj = (await B.newObject(c, "User", [])));
   ($.UpdateapprovalMemberBYDA = (await B.method(c, $.UpdateapprovalMemberBYDAObj, "UpdateapprovalMemberBYDA", [$.member_details_id, $.da_user_id, $.da_approval, $.da_approval_timestamp])));
   if ((!P.eq($.UpdateapprovalMemberBYDA, 0) || !P.eq($.UpdateapprovalMemberBYDA, ""))) {
-    (await B.fn(c, "header", ["Location: ../approval_member.php?auth=s"]));
+    (await B.fn(c, "header", ["Location: ../approval_member?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../approval_member.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../approval_member?auth=f"]));
     c.exit();
   }
 }
@@ -570,10 +570,10 @@ async function UpdateapprovalMemberBYState(c: Ctx): Promise<any> {
     ($.status = "yes");
     ($.updateMemberStatus = (await B.method(c, $.UpdateapprovalMemberBYStateObj, "updateMemberStatus", [$.member_details_id, $.status])));
     ($.updateUserStatus = (await B.method(c, $.UpdateapprovalMemberBYStateObj, "updateUserStatus", [$.member_details_id, $.status])));
-    (await B.fn(c, "header", ["Location: ../approval_member.php?auth=s"]));
+    (await B.fn(c, "header", ["Location: ../approval_member?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../approval_member.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../approval_member?auth=f"]));
     c.exit();
   }
 }
@@ -590,10 +590,10 @@ async function UpdateapprovalLocalBYState(c: Ctx): Promise<any> {
     ($.status = "yes");
     ($.updateLocalStatus = (await B.method(c, $.UpdateapprovalLocalBYStateObj, "updateLocalStatus", [$.local_association_master_id, $.status])));
     ($.updateUserStatusOfLocal = (await B.method(c, $.UpdateapprovalLocalBYStateObj, "updateUserStatusOfLocal", [$.local_association_master_id, $.status])));
-    (await B.fn(c, "header", ["Location: ../approval_local_association.php?auth=s"]));
+    (await B.fn(c, "header", ["Location: ../approval_local_association?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../approval_local_association.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../approval_local_association?auth=f"]));
     c.exit();
   }
 }
@@ -650,11 +650,11 @@ async function UpdateapprovalPublicRegistration(c: Ctx): Promise<any> {
     ($.member_details_id = $.addMemberdetails);
     if ((!P.eq($.addMemberdetails, 0) && !P.eq($.addMemberdetails, ""))) {
       ($.updateUser = (await B.method(c, $.UpdateapprovalLocalBYStateObj, "updateMemberIDUser", [$.member_details_id, $.user_id])));
-      (await B.fn(c, "header", ["Location: ../approval_public_registration.php?auth=s"]));
+      (await B.fn(c, "header", ["Location: ../approval_public_registration?auth=s"]));
       c.exit();
     }
   } else {
-    (await B.fn(c, "header", ["Location:../approval_public_registration.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../approval_public_registration?auth=f"]));
     c.exit();
   }
 }
@@ -668,10 +668,10 @@ async function rejectExam(c: Ctx): Promise<any> {
   ($.rejectExamObj = (await B.newObject(c, "User", [])));
   ($.rejectExam = (await B.method(c, $.rejectExamObj, "rejectExam", [$.la_approval_timestamp, $.la_reject_reason, $.member_exam_approval_id, $.la_user_id])));
   if ((!P.eq($.rejectExam, 0) || !P.eq($.rejectExam, ""))) {
-    (await B.fn(c, "header", ["Location: ../approval_member_exam.php?auth=rss"]));
+    (await B.fn(c, "header", ["Location: ../approval_member_exam?auth=rss"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location: ../approval_member_exam.php?auth=rfs"]));
+    (await B.fn(c, "header", ["Location: ../approval_member_exam?auth=rfs"]));
     c.exit();
   }
 }
@@ -686,10 +686,10 @@ async function rejectSchoolBYDistrictAssociation(c: Ctx): Promise<any> {
   ($.rejectSchoolBYDistrictAssociationObj = (await B.newObject(c, "User", [])));
   ($.rejectSchoolBYDistrictAssociation = (await B.method(c, $.rejectSchoolBYDistrictAssociationObj, "rejectSchoolBYDistrictAssociation", [$.da_approval_timestamp, $.da_user_id, $.school_master_id, $.da_reject_reason, $.da_approval])));
   if ((!P.eq($.rejectSchoolBYDistrictAssociation, 0) || !P.eq($.rejectSchoolBYDistrictAssociation, ""))) {
-    (await B.fn(c, "header", ["Location: ../approval_school.php?auth=s"]));
+    (await B.fn(c, "header", ["Location: ../approval_school?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location: ../approval_school.php?auth=f"]));
+    (await B.fn(c, "header", ["Location: ../approval_school?auth=f"]));
     c.exit();
   }
 }
@@ -704,10 +704,10 @@ async function rejectSchoolBYState(c: Ctx): Promise<any> {
   ($.rejectSchoolBYStateObj = (await B.newObject(c, "User", [])));
   ($.rejectSchoolBYState = (await B.method(c, $.rejectSchoolBYStateObj, "rejectSchoolBYState", [$.state_approval_timestamp, $.state_user_id, $.school_master_id, $.state_reject_reason, $.state_approval])));
   if ((!P.eq($.rejectSchoolBYState, 0) || !P.eq($.rejectSchoolBYState, ""))) {
-    (await B.fn(c, "header", ["Location: ../approval_school.php?auth=s"]));
+    (await B.fn(c, "header", ["Location: ../approval_school?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location: ../approval_school.php?auth=f"]));
+    (await B.fn(c, "header", ["Location: ../approval_school?auth=f"]));
     c.exit();
   }
 }
@@ -722,10 +722,10 @@ async function rejectMemberBYLA(c: Ctx): Promise<any> {
   ($.rejectMemberBYLAObj = (await B.newObject(c, "User", [])));
   ($.rejectMemberBYLA = (await B.method(c, $.rejectMemberBYLAObj, "rejectMemberBYLA", [$.member_details_id, $.la_reject_reason, $.la_approval, $.la_user_id, $.la_approval_timestamp])));
   if ((!P.eq($.rejectMemberBYLA, 0) || !P.eq($.rejectMemberBYLA, ""))) {
-    (await B.fn(c, "header", ["Location: ../approval_member.php?auth=rs"]));
+    (await B.fn(c, "header", ["Location: ../approval_member?auth=rs"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location: ../approval_member.php?auth=rf"]));
+    (await B.fn(c, "header", ["Location: ../approval_member?auth=rf"]));
     c.exit();
   }
 }
@@ -740,10 +740,10 @@ async function rejectMemberBYDA(c: Ctx): Promise<any> {
   ($.rejectMemberBYDAObj = (await B.newObject(c, "User", [])));
   ($.rejectMemberBYDA = (await B.method(c, $.rejectMemberBYDAObj, "rejectMemberBYDA", [$.member_details_id, $.da_reject_reason, $.da_approval, $.da_user_id, $.da_approval_timestamp])));
   if ((!P.eq($.rejectMemberBYDA, 0) || !P.eq($.rejectMemberBYDA, ""))) {
-    (await B.fn(c, "header", ["Location: ../approval_member.php?auth=rs"]));
+    (await B.fn(c, "header", ["Location: ../approval_member?auth=rs"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location: ../approval_member.php?auth=rf"]));
+    (await B.fn(c, "header", ["Location: ../approval_member?auth=rf"]));
     c.exit();
   }
 }
@@ -758,10 +758,10 @@ async function rejectMemberBYState(c: Ctx): Promise<any> {
   ($.rejectMemberBYStateObj = (await B.newObject(c, "User", [])));
   ($.rejectMemberBYState = (await B.method(c, $.rejectMemberBYStateObj, "rejectMemberBYState", [$.member_details_id, $.state_reject_reason, $.state_user_id, $.state_approval, $.state_approval_timestamp])));
   if ((!P.eq($.rejectMemberBYState, 0) || !P.eq($.rejectMemberBYState, ""))) {
-    (await B.fn(c, "header", ["Location: ../approval_member.php?auth=rs"]));
+    (await B.fn(c, "header", ["Location: ../approval_member?auth=rs"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location: ../approval_member.php?auth=rf"]));
+    (await B.fn(c, "header", ["Location: ../approval_member?auth=rf"]));
     c.exit();
   }
 }
@@ -776,10 +776,10 @@ async function rejectLocalBYState(c: Ctx): Promise<any> {
   ($.rejectLocalBYStateObj = (await B.newObject(c, "User", [])));
   ($.rejectLocalBYState = (await B.method(c, $.rejectLocalBYStateObj, "rejectLocalBYState", [$.state_approval_timestamp, $.local_association_master_id, $.state_reject_reason, $.state_user_id, $.state_approval])));
   if ((!P.eq($.rejectLocalBYState, 0) || !P.eq($.rejectLocalBYState, ""))) {
-    (await B.fn(c, "header", ["Location: ../approval_local_association.php?auth=rs"]));
+    (await B.fn(c, "header", ["Location: ../approval_local_association?auth=rs"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location: ../approval_local_association.php?auth=rf"]));
+    (await B.fn(c, "header", ["Location: ../approval_local_association?auth=rf"]));
     c.exit();
   }
 }
@@ -794,10 +794,10 @@ async function rejectMemberRegistrationBYSchool(c: Ctx): Promise<any> {
   ($.rejectMemberRegistrationBYSchoolObj = (await B.newObject(c, "User", [])));
   ($.rejectMemberRegistrationBYSchool = (await B.method(c, $.rejectMemberRegistrationBYSchoolObj, "rejectMemberRegistrationBYSchool", [$.school_approval_timestamp, $.member_registration_details_id, $.school_reject_reason, $.school_user_id, $.school_approval])));
   if ((!P.eq($.rejectMemberRegistrationBYSchool, 0) || !P.eq($.rejectMemberRegistrationBYSchool, ""))) {
-    (await B.fn(c, "header", ["Location: ../approval_public_registration.php?auth=rs"]));
+    (await B.fn(c, "header", ["Location: ../approval_public_registration?auth=rs"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location: ../approval_public_registration.php?auth=rf"]));
+    (await B.fn(c, "header", ["Location: ../approval_public_registration?auth=rf"]));
     c.exit();
   }
 }
@@ -811,10 +811,10 @@ async function rejectBadgeBYLA(c: Ctx): Promise<any> {
   ($.rejectBadgeBYLAObj = (await B.newObject(c, "User", [])));
   ($.rejectBadgeBYLA = (await B.method(c, $.rejectBadgeBYLAObj, "rejectBadgeBYLA", [$.la_approval_timestamp, $.la_reject_reason, $.member_badge_id, $.la_user_id])));
   if ((!P.eq($.rejectBadgeBYLA, 0) || !P.eq($.rejectBadgeBYLA, ""))) {
-    (await B.fn(c, "header", ["Location: ../approval_member_badges.php?auth=rbs"]));
+    (await B.fn(c, "header", ["Location: ../approval_member_badges?auth=rbs"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location: ../approval_member_badges.php?auth=rbf"]));
+    (await B.fn(c, "header", ["Location: ../approval_member_badges?auth=rbf"]));
     c.exit();
   }
 }
@@ -828,10 +828,10 @@ async function rejectBadgeBYDA(c: Ctx): Promise<any> {
   ($.rejectBadgeBYDAObj = (await B.newObject(c, "User", [])));
   ($.rejectBadgeBYDA = (await B.method(c, $.rejectBadgeBYDAObj, "rejectBadgeBYDA", [$.da_approval_timestamp, $.da_user_id, $.da_reject_reason, $.member_badge_id])));
   if ((!P.eq($.rejectBadgeBYDA, 0) || !P.eq($.rejectBadgeBYDA, ""))) {
-    (await B.fn(c, "header", ["Location: ../approval_member_badges.php?auth=rsb"]));
+    (await B.fn(c, "header", ["Location: ../approval_member_badges?auth=rsb"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location: ../approval_member_badges.php?auth=rfb"]));
+    (await B.fn(c, "header", ["Location: ../approval_member_badges?auth=rfb"]));
     c.exit();
   }
 }
@@ -845,10 +845,10 @@ async function rejectBadgeBySuperAdmin(c: Ctx): Promise<any> {
   ($.rejectBadgeBySuperAdminObj = (await B.newObject(c, "User", [])));
   ($.rejectBadgeBySuperAdmin = (await B.method(c, $.rejectBadgeBySuperAdminObj, "rejectBadgeBySuperAdmin", [$.state_approval_timestamp, $.member_badge_id, $.state_reject_reason, $.state_user_id])));
   if ((!P.eq($.rejectBadgeBySuperAdmin, 0) || !P.eq($.rejectBadgeBySuperAdmin, ""))) {
-    (await B.fn(c, "header", ["Location: ../approval_member_badges.php?auth=rsb"]));
+    (await B.fn(c, "header", ["Location: ../approval_member_badges?auth=rsb"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location: ../approval_member_badges.php?auth=rfb"]));
+    (await B.fn(c, "header", ["Location: ../approval_member_badges?auth=rfb"]));
     c.exit();
   }
 }
@@ -861,10 +861,10 @@ async function rejectAchievementBYLA(c: Ctx): Promise<any> {
   ($.rejectBadgeBYLAObj = (await B.newObject(c, "User", [])));
   ($.rejectAchievementBYLA = (await B.method(c, $.rejectBadgeBYLAObj, "rejectAchievementBYLA", [$.member_achievement_id, $.la_user_id, $.la_reject_reason])));
   if ((!P.eq($.rejectAchievementBYLA, 0) || !P.eq($.rejectAchievementBYLA, ""))) {
-    (await B.fn(c, "header", ["Location: ../dashboard.php?auth=ras"]));
+    (await B.fn(c, "header", ["Location: ../dashboard?auth=ras"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location: ../dashboard.php?auth=raf"]));
+    (await B.fn(c, "header", ["Location: ../dashboard?auth=raf"]));
     c.exit();
   }
 }
@@ -877,10 +877,10 @@ async function rejectAchievementBySuperAdmin(c: Ctx): Promise<any> {
   ($.rejectAchievementBySuperAdminObj = (await B.newObject(c, "User", [])));
   ($.rejectAchievementBySuperAdmin = (await B.method(c, $.rejectAchievementBySuperAdminObj, "rejectAchievementBySuperAdmin", [$.member_achievement_id, $.state_reject_reason, $.state_user_id])));
   if ((!P.eq($.rejectAchievementBySuperAdmin, 0) || !P.eq($.rejectAchievementBySuperAdmin, ""))) {
-    (await B.fn(c, "header", ["Location: ../dashboard.php?auth=rsa"]));
+    (await B.fn(c, "header", ["Location: ../dashboard?auth=rsa"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location: ../dashboard.php?auth=rfa"]));
+    (await B.fn(c, "header", ["Location: ../dashboard?auth=rfa"]));
     c.exit();
   }
 }
@@ -894,10 +894,10 @@ async function updateApprovalExamByDistrictAssociation(c: Ctx): Promise<any> {
   ($.updateApprovalExamByDistrictAssociationObj = (await B.newObject(c, "User", [])));
   ($.updateApprovalExamByDistrictAssociation = (await B.method(c, $.updateApprovalExamByDistrictAssociationObj, "updateApprovalExamByDistrictAssociation", [$.da_user_id, $.member_exam_approval_id, $.da_approval, $.da_approval_timestamp])));
   if ((!P.eq($.updateApprovalExamByDistrictAssociation, 0) || !P.eq($.updateApprovalExamByDistrictAssociation, ""))) {
-    (await B.fn(c, "header", ["Location: ../approval_member_exam.php?auth=ss"]));
+    (await B.fn(c, "header", ["Location: ../approval_member_exam?auth=ss"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../approval_member_exam.php?auth=sf"]));
+    (await B.fn(c, "header", ["Location:../approval_member_exam?auth=sf"]));
     c.exit();
   }
 }
@@ -911,10 +911,10 @@ async function rejectExamofDistrictAssociation(c: Ctx): Promise<any> {
   ($.rejectExamofDistrictAssociationObj = (await B.newObject(c, "User", [])));
   ($.rejectExamofDistrictAssociation = (await B.method(c, $.rejectExamofDistrictAssociationObj, "rejectExamofDistrictAssociation", [$.da_approval_timestamp, $.da_user_id, $.member_exam_approval_id, $.da_reject_reason])));
   if ((!P.eq($.rejectExamofDistrictAssociation, 0) || !P.eq($.rejectExamofDistrictAssociation, ""))) {
-    (await B.fn(c, "header", ["Location: ../approval_member_exam.php?auth=rss"]));
+    (await B.fn(c, "header", ["Location: ../approval_member_exam?auth=rss"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location: ../approval_member_exam.php?auth=rfs"]));
+    (await B.fn(c, "header", ["Location: ../approval_member_exam?auth=rfs"]));
     c.exit();
   }
 }
@@ -928,10 +928,10 @@ async function rejectExamBySuperAdmin(c: Ctx): Promise<any> {
   ($.rejectExamBySuperAdminObj = (await B.newObject(c, "User", [])));
   ($.rejectExamBySuperAdmin = (await B.method(c, $.rejectExamBySuperAdminObj, "rejectExamBySuperAdmin", [$.state_approval_timestamp, $.member_exam_approval_id, $.state_reject_reason, $.state_user_id])));
   if ((!P.eq($.rejectExamBySuperAdmin, 0) || !P.eq($.rejectExamBySuperAdmin, ""))) {
-    (await B.fn(c, "header", ["Location: ../approval_member_exam.php?auth=rss"]));
+    (await B.fn(c, "header", ["Location: ../approval_member_exam?auth=rss"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location: ../approval_member_exam.php?auth=rsf"]));
+    (await B.fn(c, "header", ["Location: ../approval_member_exam?auth=rsf"]));
     c.exit();
   }
 }
@@ -959,10 +959,10 @@ async function addUnitLeaderMaster(c: Ctx): Promise<any> {
   ($.local_association_master_id = P.get(P.get($.fetchSchoolMasterBYID, 0), "local_association_master_id"));
   ($.addUnitLeaderMaster = (await B.method(c, $.addUnitLeaderMasterObj, "addUnitLeaderMaster", [$.district_master_id, $.district_association_master_id, $.local_association_master_id, $.whatsup_number, $.email_id, $.school_master_id, $.section, $.unit_name, $.unit_charter_number, $.charter_date, $.unit_leader_name, $.warrant_number, $.warrant_date, $.contact_number, $.user_id, $.created_date, $.status])));
   if ((!P.eq($.addUnitLeaderMaster, 0) || !P.eq($.addUnitLeaderMaster, ""))) {
-    (await B.fn(c, "header", ["Location:../add_unit_leader.php?auth=s"]));
+    (await B.fn(c, "header", ["Location:../add_unit_leader?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../add_unit_leader.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../add_unit_leader?auth=f"]));
     c.exit();
   }
 }
@@ -984,10 +984,10 @@ async function addExamapproval(c: Ctx): Promise<any> {
     ($.addMemberAchievement = (await B.method(c, $.addExamapprovalObj, "addMemberAchievement", [$.achievement_active, $.member_details_id, $.achievement_master_id, $.user_id, $.created_date, $.status])));
     ($.member_achievement_id = $.addMemberAchievement);
     ($.updateMemberAchievementBYExamID = (await B.method(c, $.addExamapprovalObj, "updateMemberAchievementBYExamID", [$.member_details_id, $.member_achievement_id])));
-    (await B.fn(c, "header", [P.cat("Location: ../edit_exam_status.php?exam_name=", $.exam_name, "&member_type=", $.member_type, "&auth=s")]));
+    (await B.fn(c, "header", [P.cat("Location: ../edit_exam_status?exam_name=", $.exam_name, "&member_type=", $.member_type, "&auth=s")]));
     c.exit();
   } else {
-    (await B.fn(c, "header", [P.cat("Location: ../edit_exam_status.php?exam_name=", $.exam_name, "&member_type=", $.member_type, "&auth=f")]));
+    (await B.fn(c, "header", [P.cat("Location: ../edit_exam_status?exam_name=", $.exam_name, "&member_type=", $.member_type, "&auth=f")]));
     c.exit();
   }
 }
@@ -1012,10 +1012,10 @@ async function addBadge(c: Ctx): Promise<any> {
   ($.addBadgeObj = (await B.newObject(c, "User", [])));
   ($.addBadge = (await B.method(c, $.addBadgeObj, "addBadge", [$.badge_name, $.badge_description, $.badge_sector, $.badge_image_path, $.user_id, $.created_date, $.status])));
   if ((!P.eq($.addBadge, 0) || !P.eq($.addBadge, ""))) {
-    (await B.fn(c, "header", ["Location:../add_badge.php?auth=s"]));
+    (await B.fn(c, "header", ["Location:../add_badge?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../add_badge.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../add_badge?auth=f"]));
     c.exit();
   }
 }
@@ -1041,10 +1041,10 @@ async function addAchievement(c: Ctx): Promise<any> {
   ($.addAchievementObj = (await B.newObject(c, "User", [])));
   ($.addAchievement = (await B.method(c, $.addAchievementObj, "addAchievement", [$.achievement_name, $.achievement_description, $.achievement_image_path, $.achievement_tenure, $.achievement_sector, $.user_id, $.created_date, $.status])));
   if ((!P.eq($.addAchievement, 0) || !P.eq($.addAchievement, ""))) {
-    (await B.fn(c, "header", ["Location:../add_achievement.php?auth=s"]));
+    (await B.fn(c, "header", ["Location:../add_achievement?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../add_achievement.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../add_achievement?auth=f"]));
     c.exit();
   }
 }
@@ -1077,10 +1077,10 @@ async function addgroup(c: Ctx): Promise<any> {
   ($.addgroupObj = (await B.newObject(c, "User", [])));
   ($.addgroup = (await B.method(c, $.addgroupObj, "addgroup", [$.state_master_id, $.district_association_master_id, $.district_master_id, $.local_association_master_id, $.taluka, $.area_of_group, $.group_type, $.group_name, $.group_charter_no, $.group_charter_date, $.group_email, $.group_address, $.pin, $.contact_number, $.whatup_no, $.school_master_id, $.institution_type_name, $.school_address, $.education_level_name, $.education_system_name, $.user_id, $.created_date, $.status])));
   if ((!P.eq($.addgroup, 0) || !P.eq($.addgroup, ""))) {
-    (await B.fn(c, "header", ["Location:../add_group.php?auth=s"]));
+    (await B.fn(c, "header", ["Location:../add_group?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../add_group.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../add_group?auth=f"]));
     c.exit();
   }
 }
@@ -1096,10 +1096,10 @@ async function addEducationType(c: Ctx): Promise<any> {
   ($.addEducationTypeObj = (await B.newObject(c, "User", [])));
   ($.addEducationType = (await B.method(c, $.addEducationTypeObj, "addEducationType", [$.education_type, $.name, $.description, $.user_id, $.created_date, $.status])));
   if ((!P.eq($.addEducationType, 0) || !P.eq($.addEducationType, ""))) {
-    (await B.fn(c, "header", ["Location:../add_education_type_master.php?auth=s"]));
+    (await B.fn(c, "header", ["Location:../add_education_type_master?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../add_education_type_master.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../add_education_type_master?auth=f"]));
     c.exit();
   }
 }
@@ -1126,10 +1126,10 @@ async function uploadCertificate(c: Ctx): Promise<any> {
   ($.adduploadCertificateObj = (await B.newObject(c, "User", [])));
   ($.adduploadCertificate = (await B.method(c, $.adduploadCertificateObj, "adduploadCertificate", [$.certificate_master_id, $.member_details_id, $.certificate_name, $.awarded_by, $.received_date, $.received_time, $.upload_certificate, $.created_date, $.status])));
   if ((!P.eq($.adduploadCertificate, 0) || !P.eq($.adduploadCertificate, ""))) {
-    (await B.fn(c, "header", ["Location:../add_member_certificate.php?auth=s"]));
+    (await B.fn(c, "header", ["Location:../add_member_certificate?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../add_member_certificate.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../add_member_certificate?auth=f"]));
     c.exit();
   }
 }
@@ -1153,10 +1153,10 @@ async function addCertificate(c: Ctx): Promise<any> {
   ($.addCertificateObj = (await B.newObject(c, "User", [])));
   ($.addCertificate = (await B.method(c, $.addCertificateObj, "addCertificate", [$.certificate_name, $.user_id, $.certificate_badges, $.document_file, $.created_date, $.status])));
   if ((!P.eq($.addCertificate, 0) || !P.eq($.addCertificate, ""))) {
-    (await B.fn(c, "header", ["Location:../add_certificate.php?auth=s"]));
+    (await B.fn(c, "header", ["Location:../add_certificate?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../add_certificate.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../add_certificate?auth=f"]));
     c.exit();
   }
 }
@@ -1185,7 +1185,7 @@ async function addLocalAssociation(c: Ctx): Promise<any> {
   ($.addLocalAssociationObj = (await B.newObject(c, "User", [])));
   ($.fetchLocalAssociationIDByMobileNumber = (await B.method(c, $.addLocalAssociationObj, "fetchLocalAssociationIDByMobileNumber", [$.local_association_mobile_number])));
   if ((P.cmp(P.count($.fetchLocalAssociationIDByMobileNumber), 0) > 0)) {
-    (await B.fn(c, "header", ["Location:../add_local_association.php?auth=d"]));
+    (await B.fn(c, "header", ["Location:../add_local_association?auth=d"]));
     c.exit();
   }
   ($.fetchDistrictAssociationID = (await B.method(c, $.addLocalAssociationObj, "fetchDistrictAssociationID", [$.district_association_master_id])));
@@ -1208,10 +1208,10 @@ async function addLocalAssociation(c: Ctx): Promise<any> {
       ($.status_local = "no");
     }
     ($.addLocalMemberUser = (await B.method(c, $.addLocalAssociationObj, "addLocalMemberUser", [$.member_details_id, $.local_role, $.local_association_name, $.password, $.local_association_mobile_number, $.local_association_email_id, $.created_date, $.status_local])));
-    (await B.fn(c, "header", ["Location:../add_local_association.php?auth=s"]));
+    (await B.fn(c, "header", ["Location:../add_local_association?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../add_local_association.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../add_local_association?auth=f"]));
     c.exit();
   }
 }
@@ -1232,10 +1232,10 @@ async function ApproveMemberUser(c: Ctx): Promise<any> {
   ($.addUser = (await B.method(c, $.addUserObj, "addUser", [$.member_details_id, $.role, $.user_name, $.password, $.mobile_no, $.email_id, $.created_date, $.status])));
   if ((!P.eq($.addUser, 0) || !P.eq($.addUser, ""))) {
     ($.updateMemberStatus = (await B.method(c, $.addUserObj, "updateMemberStatus", [$.member_details_id, $.status])));
-    (await B.fn(c, "header", ["Location:../dashboard.php?auth=ms"]));
+    (await B.fn(c, "header", ["Location:../dashboard?auth=ms"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../dashboard.php?auth=mf"]));
+    (await B.fn(c, "header", ["Location:../dashboard?auth=mf"]));
     c.exit();
   }
 }
@@ -1300,7 +1300,7 @@ async function addExistingMember(c: Ctx): Promise<any> {
   ($.addExistingMemberObj = (await B.newObject(c, "User", [])));
   ($.fetchStudentBYContactNumber = (await B.method(c, $.addExistingMemberObj, "fetchMemberRegisterationBYContactNumber", [$.mobile_number])));
   if ((P.cmp(P.count($.fetchStudentBYContactNumber), 0) > 0)) {
-    (await B.fn(c, "header", ["Location:../../register.php?auth=d"]));
+    (await B.fn(c, "header", ["Location:../../register?auth=d"]));
     c.exit();
   }
   ($.addExistingMember = (await B.method(c, $.addExistingMemberObj, "addExistingMember", [$.aadhar_no, $.nation_member_id, $.state_member_id, $.school_master_id, $.school_name, $.whatsup_number, $.blood_group, $.school_approval, $.passport_photo, $.member_info, $.mobile_number, $.gender, $.district_association, $.local_association_master_id, $.doj, $.member_name, $.father_name, $.mother_name, $.email_id, $.group_type, $.dob, $.present_advancement, $.sats_number, $.address_communication, $.state_master_id, $.district_master_id, $.postal_zip_code, $.country, $.valid_id_card, $.class, $.social_media, $.unit_name, $.unit_leader_name, $.refference_by, $.member_type, $.created_date, $.user_id, $.status])));
@@ -1318,10 +1318,10 @@ async function addExistingMember(c: Ctx): Promise<any> {
     if ((!P.eq($.addUser, 0) || !P.eq($.addUser, ""))) {
       ($.updateUser = (await B.method(c, $.addExistingMemberObj, "updateMemberRestrationUser", [$.member_registration_details_id, $.user_id])));
     }
-    (await B.fn(c, "header", [P.cat("Location:../../register_success.php?auth=s&member_registration_details_id=", $.member_registration_details_id)]));
+    (await B.fn(c, "header", [P.cat("Location:../../register_success?auth=s&member_registration_details_id=", $.member_registration_details_id)]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../../register.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../../register?auth=f"]));
     c.exit();
   }
 }
@@ -1397,7 +1397,7 @@ async function addStudent(c: Ctx): Promise<any> {
   ($.addExistingMemberObj = (await B.newObject(c, "User", [])));
   ($.fetchStudentBYContactNumber = (await B.method(c, $.addExistingMemberObj, "fetchStudentBYContactNumber", [$.mobile_number])));
   if ((P.cmp(P.count($.fetchStudentBYContactNumber), 0) > 0)) {
-    (await B.fn(c, "header", ["Location:../add_student_master.php?auth=d"]));
+    (await B.fn(c, "header", ["Location:../add_student_master?auth=d"]));
     c.exit();
   }
   if (P.eq($.role, "super_admin")) {
@@ -1426,10 +1426,10 @@ async function addStudent(c: Ctx): Promise<any> {
     ($.student_role = "member");
     ($.created_date = P.date("Y-m-d H:i:s"));
     ($.addUser = (await B.method(c, $.addExistingMemberObj, "addUser", [$.member_details_id, $.student_role, $.user_name, $.password, $.mobile_no, $.email_id, $.created_date, $.status])));
-    (await B.fn(c, "header", ["Location:../add_student_master.php?auth=s"]));
+    (await B.fn(c, "header", ["Location:../add_student_master?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../add_student_master.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../add_student_master?auth=f"]));
     c.exit();
   }
 }
@@ -1483,7 +1483,7 @@ async function addNewMember(c: Ctx): Promise<any> {
   ($.addNewMemberObj = (await B.newObject(c, "User", [])));
   ($.fetchStudentBYContactNumber = (await B.method(c, $.addNewMemberObj, "fetchStudentBYContactNumber", [$.mobile_number])));
   if ((P.cmp(P.count($.fetchStudentBYContactNumber), 0) > 0)) {
-    (await B.fn(c, "header", ["Location:../../register.php?auth=d"]));
+    (await B.fn(c, "header", ["Location:../../register?auth=d"]));
     c.exit();
   }
   ($.addNewMember = (await B.method(c, $.addNewMemberObj, "addNewMember", [$.school_master_id, $.school_name, $.whatsup_number, $.blood_group, $.member_status, $.passport_photo, $.member_info, $.mobile_number, $.gender, $.district_association, $.member_name, $.father_name, $.mother_name, $.email_id, $.dob, $.present_advancement, $.sats_number, $.address_communication, $.state_master_id, $.district_master_id, $.postal_zip_code, $.country, $.valid_id_card, $.class, $.social_media, $.member_type, $.created_date, $.user_id, $.status])));
@@ -1500,10 +1500,10 @@ async function addNewMember(c: Ctx): Promise<any> {
     if ((!P.eq($.addUser, 0) || !P.eq($.addUser, ""))) {
       ($.updateUser = (await B.method(c, $.addNewMemberObj, "updateUser", [$.member_details_id, $.user_id])));
     }
-    (await B.fn(c, "header", [P.cat("Location:../../register_success.php?auth=s&member_details_id=", $.member_details_id)]));
+    (await B.fn(c, "header", [P.cat("Location:../../register_success?auth=s&member_details_id=", $.member_details_id)]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../../register.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../../register?auth=f"]));
     c.exit();
   }
 }
@@ -1619,10 +1619,10 @@ async function addUnitLeader(c: Ctx): Promise<any> {
   ($.addUnitLeader = (await B.method(c, $.addUnitLeaderObj, "addUnitLeader", [$.dob, $.district_association, $.local_association_master, $.institution_name, $.institution, $.title_unit_leader_name, $.unit_leader_name, $.title_father_or_husband_name, $.father_or_husband_name, $.phone, $.email_id, $.gender, $.unit_name, $.unit_section, $.unit_members_strength_member, $.warrant_issued, $.warrant_number, $.warrant_date, $.unit_charter_number, $.charter_date, $.training_course_details, $.training_undergone, $.basic_training_certificate_number, $.basic_training_certificate_date, $.beginners_course_section, $.beginners_course_certificate_no, $.beginners_course_certificate_date, $.basic_course_section, $.basic_course_certificate_no, $.basic_course_certificate_date, $.advanced_course_section, $.advanced_course_certificate_no, $.advanced_course_certificate_date, $.hwd_section, $.hwd_certificate_no, $.hwd_certificate_date, $.pre_alt_section, $.pre_alt_certificate_no, $.pre_alt_certificate_date, $.asst_leader_trainer_section, $.asst_leader_trainer_certificate_no, $.asst_leader_trainer_certificate_date, $.leader_trainer_section, $.leader_trainer_certificate_no, $.leader_trainer_certificate_date, $.passport_photo, $.basic_training_certificate, $.advanced_training_certificate, $.HWD_training_certificate, $.warrant, $.charter, $.bank_account_name, $.bank_account_number, $.ifs_code, $.branch_address, $.created_date, $.status])));
   if ((!P.eq($.addUnitLeader, 0) || !P.eq($.addUnitLeader, ""))) {
     ($.unit_leader_details_id = $.addUnitLeader);
-    (await B.fn(c, "header", [P.cat("Location:../../register_success.php?auth=s&", $.unit_leader_details_id, "=", $.member_details_id)]));
+    (await B.fn(c, "header", [P.cat("Location:../../register_success?auth=s&", $.unit_leader_details_id, "=", $.member_details_id)]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../../register.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../../register?auth=f"]));
     c.exit();
   }
 }
@@ -1655,10 +1655,10 @@ async function addInternalMessage(c: Ctx): Promise<any> {
     }
   }
   if ((!P.eq($.addInternalMessage, 0) || !P.eq($.addInternalMessage, ""))) {
-    (await B.fn(c, "header", ["Location:../add_mail.php?auth=s"]));
+    (await B.fn(c, "header", ["Location:../add_mail?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../add_mail.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../add_mail?auth=f"]));
     c.exit();
   }
 }
@@ -1673,14 +1673,14 @@ async function readMessage(c: Ctx): Promise<any> {
   ($.fetchMessage = (await B.method(c, $.readMessageObj, "fetchInternalMessageById", [$.internal_messages_id])));
   if (P.eq(P.get(P.get($.fetchMessage, 0), "to_user_id"), $.user_id)) {
     ($.readMessage = (await B.method(c, $.readMessageObj, "readMessage", [$.internal_messages_id])));
-    (await B.fn(c, "header", [P.cat("Location:../add_read_mail.php?internal_messages_id=", $.internal_messages_id)]));
+    (await B.fn(c, "header", [P.cat("Location:../add_read_mail?internal_messages_id=", $.internal_messages_id)]));
     c.exit();
   } else if (!P.eq(P.get(P.get($.fetchMessage, 0), "to_user_id"), $.user_id)) {
-    (await B.fn(c, "header", [P.cat("Location:../add_read_mail.php?internal_messages_id=", $.internal_messages_id)]));
+    (await B.fn(c, "header", [P.cat("Location:../add_read_mail?internal_messages_id=", $.internal_messages_id)]));
     c.exit();
   } else {
     ($.readMessage = (await B.method(c, $.readMessageObj, "readMessage", [$.internal_messages_id])));
-    (await B.fn(c, "header", [P.cat("Location:../add_read_mail.php?internal_messages_id=", $.internal_messages_id)]));
+    (await B.fn(c, "header", [P.cat("Location:../add_read_mail?internal_messages_id=", $.internal_messages_id)]));
     c.exit();
   }
 }
@@ -1692,10 +1692,10 @@ async function deleteState(c: Ctx): Promise<any> {
   ($.deleteStateObj = (await B.newObject(c, "User", [])));
   ($.deleteState = (await B.method(c, $.deleteStateObj, "deleteState", [$.state_master_id, $.status])));
   if ((!P.eq($.deleteState, 0) || !P.eq($.deleteState, ""))) {
-    (await B.fn(c, "header", ["Location:../view_state.php?auth=ds"]));
+    (await B.fn(c, "header", ["Location:../view_state?auth=ds"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../view_state.php?auth=df"]));
+    (await B.fn(c, "header", ["Location:../view_state?auth=df"]));
     c.exit();
   }
 }
@@ -1708,10 +1708,10 @@ async function rejectMember(c: Ctx): Promise<any> {
   ($.rejectMemberObj = (await B.newObject(c, "User", [])));
   ($.rejectMember = (await B.method(c, $.rejectMemberObj, "rejectMember", [$.member_details_id, $.member_reject_reason, $.member_status])));
   if ((!P.eq($.rejectMember, 0) || !P.eq($.rejectMember, ""))) {
-    (await B.fn(c, "header", ["Location:../approval_member.php?auth=rs"]));
+    (await B.fn(c, "header", ["Location:../approval_member?auth=rs"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../approval_member.php?auth=rf"]));
+    (await B.fn(c, "header", ["Location:../approval_member?auth=rf"]));
     c.exit();
   }
 }
@@ -1723,10 +1723,10 @@ async function deleteSchool(c: Ctx): Promise<any> {
   ($.deleteSchoolObj = (await B.newObject(c, "User", [])));
   ($.deleteSchool = (await B.method(c, $.deleteSchoolObj, "deleteSchool", [$.school_master_id, $.status])));
   if ((!P.eq($.deleteSchool, 0) || !P.eq($.deleteSchool, ""))) {
-    (await B.fn(c, "header", ["Location:../view_school.php?auth=ds"]));
+    (await B.fn(c, "header", ["Location:../view_school?auth=ds"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../view_school.php?auth=df"]));
+    (await B.fn(c, "header", ["Location:../view_school?auth=df"]));
     c.exit();
   }
 }
@@ -1738,10 +1738,10 @@ async function deletegroup(c: Ctx): Promise<any> {
   ($.deletegroupObj = (await B.newObject(c, "User", [])));
   ($.deletegroup = (await B.method(c, $.deletegroupObj, "deletegroup", [$.group_master_id, $.status])));
   if ((!P.eq($.deletegroup, 0) || !P.eq($.deletegroup, ""))) {
-    (await B.fn(c, "header", ["Location:../view_group.php?auth=ds"]));
+    (await B.fn(c, "header", ["Location:../view_group?auth=ds"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../view_group.php?auth=df"]));
+    (await B.fn(c, "header", ["Location:../view_group?auth=df"]));
     c.exit();
   }
 }
@@ -1753,10 +1753,10 @@ async function deletedistrict(c: Ctx): Promise<any> {
   ($.deletedistrictObj = (await B.newObject(c, "User", [])));
   ($.deletedistrict = (await B.method(c, $.deletedistrictObj, "deletedistrict", [$.district_association_master_id, $.status])));
   if ((!P.eq($.deletedistrict, 0) || !P.eq($.deletedistrict, ""))) {
-    (await B.fn(c, "header", ["Location:../view_district.php?auth=ds"]));
+    (await B.fn(c, "header", ["Location:../view_district?auth=ds"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../view_district.php?auth=df"]));
+    (await B.fn(c, "header", ["Location:../view_district?auth=df"]));
     c.exit();
   }
 }
@@ -1787,10 +1787,10 @@ async function addReplyMessage(c: Ctx): Promise<any> {
     }
   }
   if ((!P.eq($.addInternalMessage, 0) || !P.eq($.addInternalMessage, ""))) {
-    (await B.fn(c, "header", [P.cat("Location:../add_read_mail.php?internal_messages_id=", $.addInternalMessage, "&auth=s")]));
+    (await B.fn(c, "header", [P.cat("Location:../add_read_mail?internal_messages_id=", $.addInternalMessage, "&auth=s")]));
     c.exit();
   } else {
-    (await B.fn(c, "header", [P.cat("Location:../add_read_mail.php?internal_messages_id=", $.addInternalMessage, "&auth=f")]));
+    (await B.fn(c, "header", [P.cat("Location:../add_read_mail?internal_messages_id=", $.addInternalMessage, "&auth=f")]));
     c.exit();
   }
 }
@@ -1807,14 +1807,14 @@ async function userLoginValidation(c: Ctx): Promise<any> {
     c.setSession(P.str("member_details_id"), P.get(P.get($.res, 0), "member_details_id"));
     c.setSession(P.str("role"), P.get(P.get($.res, 0), "role"));
     if ((((P.eq(P.get(P.get($.res, 0), "role"), "super_admin") || P.eq(P.get(P.get($.res, 0), "role"), "district_association")) || P.eq(P.get(P.get($.res, 0), "role"), "local_association")) || P.eq(P.get(P.get($.res, 0), "role"), "school"))) {
-      (await B.fn(c, "header", ["Location:../dashboard.php?auth=s"]));
+      (await B.fn(c, "header", ["Location:../dashboard?auth=s"]));
       c.exit();
     } else if (P.eq(P.get(P.get($.res, 0), "role"), "member")) {
-      (await B.fn(c, "header", ["Location:../member_dashboard.php?auth=s"]));
+      (await B.fn(c, "header", ["Location:../member_dashboard?auth=s"]));
       c.exit();
     }
   } else {
-    (await B.fn(c, "header", ["Location:../index.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../?auth=f"]));
     c.exit();
   }
 }
@@ -1832,10 +1832,10 @@ async function addUser(c: Ctx): Promise<any> {
   ($.addUserObj = (await B.newObject(c, "User", [])));
   ($.addUser = (await B.method(c, $.addUserObj, "addUser", [$.member_details_id, $.role, $.user_name, $.password, $.mobile_no, $.email_id, $.created_date, $.status])));
   if ((!P.eq($.addUser, 0) || !P.eq($.addUser, ""))) {
-    (await B.fn(c, "header", ["Location:../add_user.php?auth=s"]));
+    (await B.fn(c, "header", ["Location:../add_user?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../add_user.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../add_user?auth=f"]));
     c.exit();
   }
 }
@@ -1862,10 +1862,10 @@ async function addSubject(c: Ctx): Promise<any> {
     ($.addSubject = (await B.method(c, $.addSubjectObj, "addSubject", [$.achievement_master_id, $.exam_name, $.member_type, $.group_no, $.subject_title, $.subject_name, $.subject_type, $.user_id, $.created_date, $.is_active])));
   }
   if ((!P.eq($.addSubject, 0) || !P.eq($.addSubject, ""))) {
-    (await B.fn(c, "header", ["Location:../add_subject.php?auth=s"]));
+    (await B.fn(c, "header", ["Location:../add_subject?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../add_subject.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../add_subject?auth=f"]));
     c.exit();
   }
 }
@@ -1927,10 +1927,10 @@ async function updateProfile(c: Ctx): Promise<any> {
   }
   ($.updateProfile = (await B.method(c, $.updateProfileObj, "updateProfile", [$.member_name, $.father_name, $.mother_name, $.mobile_number, $.email_id, $.uid_no, $.dob, $.doj, $.date_of_investiture, $.date_of_leaving, $.unit_pin, $.address_communication, $.unit_address, $.signature_member, $.signature_cm, $.signature_fl, $.troop_or_company, $.crew_or_team, $.user_id, $.member_details_id, $.aadhar_no, $.created_date, $.status])));
   if ((!P.eq($.updateProfile, 0) || !P.eq($.updateProfile, ""))) {
-    (await B.fn(c, "header", [P.cat("Location: ../edit_member.php?auth=s&member_details_id=", $.member_details_id)]));
+    (await B.fn(c, "header", [P.cat("Location: ../edit_member?auth=s&member_details_id=", $.member_details_id)]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../edit_member.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../edit_member?auth=f"]));
     c.exit();
   }
 }
@@ -1946,10 +1946,10 @@ async function addMemberBadge(c: Ctx): Promise<any> {
   ($.addMemberBadgeObj = (await B.newObject(c, "User", [])));
   ($.addMemberBadge = (await B.method(c, $.addMemberBadgeObj, "addMemberBadge", [$.badge_active, $.member_details_id, $.badge_master_id, $.user_id, $.created_date, $.status])));
   if ((!P.eq($.addMemberBadge, 0) || !P.eq($.addMemberBadge, ""))) {
-    (await B.fn(c, "header", ["Location: ../add_badge_member.php?auth=s"]));
+    (await B.fn(c, "header", ["Location: ../add_badge_member?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../add_badge_member.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../add_badge_member?auth=f"]));
     c.exit();
   }
 }
@@ -1965,10 +1965,10 @@ async function addMemberAchievement(c: Ctx): Promise<any> {
   ($.addMemberAchievementObj = (await B.newObject(c, "User", [])));
   ($.addMemberAchievement = (await B.method(c, $.addMemberAchievementObj, "addMemberAchievement", [$.achievement_active, $.member_details_id, $.achievement_master_id, $.user_id, $.created_date, $.status])));
   if ((!P.eq($.addMemberAchievement, 0) || !P.eq($.addMemberAchievement, ""))) {
-    (await B.fn(c, "header", ["Location: ../add_achievement_member.php?auth=s"]));
+    (await B.fn(c, "header", ["Location: ../add_achievement_member?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../add_achievement_member.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../add_achievement_member?auth=f"]));
     c.exit();
   }
 }
@@ -1982,10 +1982,10 @@ async function report(c: Ctx): Promise<any> {
   ($.member_details_id = P.get(c.REQUEST, "member_details_id"));
   ($.state_member_id = P.get(c.REQUEST, "state_member_id"));
   if ((((((!P.eq($.district_association, "") || !P.eq($.member_type, "")) || !P.eq($.school_master_id, "")) || !P.eq($.local_association_master_id, "")) || !P.eq($.member_details_id, "")) || !P.eq($.state_member_id, ""))) {
-    (await B.fn(c, "header", [P.cat("Location:../print_report.php?auth=s&local_association_master_id=", $.local_association_master_id, "&district_association=", $.district_association, "&school_master_id=", $.school_master_id, "&member_type=", $.member_type, "&member_details_id=", $.member_details_id, "&state_member_id=", $.state_member_id)]));
+    (await B.fn(c, "header", [P.cat("Location:../print_report?auth=s&local_association_master_id=", $.local_association_master_id, "&district_association=", $.district_association, "&school_master_id=", $.school_master_id, "&member_type=", $.member_type, "&member_details_id=", $.member_details_id, "&state_member_id=", $.state_member_id)]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../report.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../report?auth=f"]));
     c.exit();
   }
 }
@@ -2001,10 +2001,10 @@ async function closeTicket(c: Ctx): Promise<any> {
   ($.closeTicketObj = (await B.newObject(c, "User", [])));
   ($.closeTicket = (await B.method(c, $.closeTicketObj, "closeTicket", [$.chat_unique_id, $.chat_status])));
   if (P.truthy($.closeTicket)) {
-    (await B.fn(c, "header", [P.cat("Location:../add_read_mail.php?internal_messages_id=", $.internal_messages_id, "&auth=closeTicketS")]));
+    (await B.fn(c, "header", [P.cat("Location:../add_read_mail?internal_messages_id=", $.internal_messages_id, "&auth=closeTicketS")]));
     c.exit();
   } else {
-    (await B.fn(c, "header", [P.cat("Location:../add_read_mail.php?internal_messages_id=", $.internal_messages_id, "&auth=closeTicketF")]));
+    (await B.fn(c, "header", [P.cat("Location:../add_read_mail?internal_messages_id=", $.internal_messages_id, "&auth=closeTicketF")]));
     c.exit();
   }
 }
@@ -2106,10 +2106,10 @@ async function uploadUnitLeaderMaster(c: Ctx): Promise<any> {
             ($.count = P.num($.count) + 1);
           }
           if (!P.eq($.result, "")) {
-            (await B.fn(c, "header", ["Location:../upload.php?auth=s"]));
+            (await B.fn(c, "header", ["Location:../upload?auth=s"]));
             c.exit();
           } else {
-            (await B.fn(c, "header", ["Location:../upload.php?auth=f"]));
+            (await B.fn(c, "header", ["Location:../upload?auth=f"]));
             c.exit();
           }
         } else {
@@ -2176,10 +2176,10 @@ async function uploadMemberDetails(c: Ctx): Promise<any> {
             ($.count = P.num($.count) + 1);
           }
           if (!P.eq($.result, "")) {
-            (await B.fn(c, "header", ["Location:../upload.php?auth=s"]));
+            (await B.fn(c, "header", ["Location:../upload?auth=s"]));
             c.exit();
           } else {
-            (await B.fn(c, "header", ["Location:../upload.php?auth=f"]));
+            (await B.fn(c, "header", ["Location:../upload?auth=f"]));
             c.exit();
           }
         } else {
@@ -2235,10 +2235,10 @@ async function uploadResultmark(c: Ctx): Promise<any> {
             ($.count = P.num($.count) + 1);
           }
           if (!P.eq($.result, "")) {
-            (await B.fn(c, "header", ["Location:../upload.php?auth=s"]));
+            (await B.fn(c, "header", ["Location:../upload?auth=s"]));
             c.exit();
           } else {
-            (await B.fn(c, "header", ["Location:../upload.php?auth=f"]));
+            (await B.fn(c, "header", ["Location:../upload?auth=f"]));
             c.exit();
           }
         } else {
@@ -2282,10 +2282,10 @@ async function addcircular(c: Ctx): Promise<any> {
   ($.addcircularObj = (await B.newObject(c, "User", [])));
   ($.addcircular = (await B.method(c, $.addcircularObj, "addcircular", [$.year, $.description, $.name, $.circular_name, $.published_on, $.circular, $.user_id, $.created_date, $.status])));
   if (P.truthy($.addcircular)) {
-    (await B.fn(c, "header", ["Location:../add_circular.php?auth=s"]));
+    (await B.fn(c, "header", ["Location:../add_circular?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../add_circular.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../add_circular?auth=f"]));
     c.exit();
   }
 }
@@ -2337,10 +2337,10 @@ async function uploadLocalAssociation(c: Ctx): Promise<any> {
             ($.count = P.num($.count) + 1);
           }
           if (!P.eq($.result, "")) {
-            (await B.fn(c, "header", ["Location:../upload.php?auth=s"]));
+            (await B.fn(c, "header", ["Location:../upload?auth=s"]));
             c.exit();
           } else {
-            (await B.fn(c, "header", ["Location:../upload.php?auth=f"]));
+            (await B.fn(c, "header", ["Location:../upload?auth=f"]));
             c.exit();
           }
         } else {
@@ -2369,10 +2369,10 @@ async function addDesignation(c: Ctx): Promise<any> {
   ($.addDesignationObj = (await B.newObject(c, "User", [])));
   ($.addDesignation = (await B.method(c, $.addDesignationObj, "addDesignation", [$.designation_name, $.user_id, $.created_date, $.is_active])));
   if ((!P.eq($.addDesignation, 0) || !P.eq($.addDesignation, ""))) {
-    (await B.fn(c, "header", ["Location:../add_designation.php?auth=s"]));
+    (await B.fn(c, "header", ["Location:../add_designation?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../add_designation.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../add_designation?auth=f"]));
     c.exit();
   }
 }
@@ -2386,10 +2386,10 @@ async function deleteScrollingHeading(c: Ctx): Promise<any> {
   ($.deleteScrollingHeadingObj = (await B.newObject(c, "User", [])));
   ($.deleteScrollingHeading = (await B.method(c, $.deleteScrollingHeadingObj, "deleteScrollingHeading", [$.scrolling_heading_id, $.status])));
   if ((!P.eq($.deleteScrollingHeading, 0) || !P.eq($.deleteScrollingHeading, ""))) {
-    (await B.fn(c, "header", ["Location:../view_scrolling_heading.php?auth=s"]));
+    (await B.fn(c, "header", ["Location:../view_scrolling_heading?auth=s"]));
     c.exit();
   } else {
-    (await B.fn(c, "header", ["Location:../view_scrolling_heading.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../view_scrolling_heading?auth=f"]));
     c.exit();
   }
 }
@@ -2437,10 +2437,10 @@ async function census(c: Ctx): Promise<any> {
             ($.count = P.num($.count) + 1);
           }
           if (!P.eq($.result, "")) {
-            (await B.fn(c, "header", ["Location:../add_census.php?auth=s"]));
+            (await B.fn(c, "header", ["Location:../add_census?auth=s"]));
             c.exit();
           } else {
-            (await B.fn(c, "header", ["Location:../add_census.php?auth=f"]));
+            (await B.fn(c, "header", ["Location:../add_census?auth=f"]));
             c.exit();
           }
         } else {
@@ -2512,9 +2512,9 @@ async function addPublication(c: Ctx): Promise<any> {
     }
   }
   if (P.truthy($.addPublication)) {
-    (await B.fn(c, "header", ["Location:../add_publication.php?auth=s"]));
+    (await B.fn(c, "header", ["Location:../add_publication?auth=s"]));
   } else {
-    (await B.fn(c, "header", ["Location:../add_publication.php?auth=f"]));
+    (await B.fn(c, "header", ["Location:../add_publication?auth=f"]));
   }
   c.exit();
 }

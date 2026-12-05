@@ -38,7 +38,7 @@ export default async function run(c: Ctx): Promise<void> {
       c.echo(P.htmlspecialchars(P.get($.records, "created_date")));
       c.echo("</td>\r\n\t\t\t\t\t\t\t\t\t\t\t<td>");
       c.echo(P.htmlspecialchars(P.get($.records, "user_name")));
-      c.echo("</td>\r\n\t\t\t\t\t\t\t\t\t\t\t<td><a href=\"scouts_guides_actions_file/scouts_guides_user_action.php?f=deleteState&state_master_id=");
+      c.echo("</td>\r\n\t\t\t\t\t\t\t\t\t\t\t<td><a href=\"scouts_guides_actions_file/scouts_guides_user_action?f=deleteState&state_master_id=");
       c.echo(P.htmlspecialchars(P.get($.records, "state_master_id")));
       c.echo("\"><i class=\"icon-bin\" style=\"margin-top:8px !important;\"></i></a></td>\r\n\t\t\t\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\t\t</tr>\r\n\t\t\t\t\t\t\t\t\t   ");
     }

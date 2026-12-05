@@ -43,9 +43,9 @@ export default async function run(c: Ctx): Promise<void> {
   c.echo(P.htmlspecialchars(P.get(P.get($.fetchMemberBYIDForMemberDashboard, 0), "email_id")));
   c.echo("</a></span>\n    \t\t\t\t\t\t\t\t</div>\n    \n    \t\t\t\t\t\t\t\t<div class=\"form-group no-margin-bottom\" style=\"margin-bottom: 5px !important;\">\n    \t\t\t\t\t\t\t\t\t<span class=\"pull-right-sm\"><a href=\"#\">");
   c.echo(P.htmlspecialchars(P.get(P.get($.fetchMemberBYIDForMemberDashboard, 0), "address_communication")));
-  c.echo("</a></span>\n    \t\t\t\t\t\t\t\t</div>\n    \t\t\t\t\t\t\t<p>&nbsp;</p>\n    \t\t\t\t\t\t\t<a style=\"float:left; color:red;\" href=\"print_member_details.php?member_details_id=");
+  c.echo("</a></span>\n    \t\t\t\t\t\t\t\t</div>\n    \t\t\t\t\t\t\t<p>&nbsp;</p>\n    \t\t\t\t\t\t\t<a style=\"float:left; color:red;\" href=\"print_member_details?member_details_id=");
   c.echo(P.htmlspecialchars(P.get(c.SESSION, "member_details_id")));
-  c.echo("\">Download Progress Card</a>\n                                <a style=\"float:right; color:red;\" href=\"edit_member.php?member_details_id=");
+  c.echo("\">Download Progress Card</a>\n                                <a style=\"float:right; color:red;\" href=\"edit_member?member_details_id=");
   c.echo(P.htmlspecialchars(P.get(P.get($.fetchMemberBYIDForMemberDashboard, 0), "member_details_id")));
   c.echo("\">Edit Profile Details</a>\n                                </div>\n    \t\t\t\t\t\t</div>\n    \t\t\t        </div>\n    \t\t\t        \n    \t\t\t\t    <div class=\"col-md-3\">\n    \t\t\t\t         ");
   for (const [__k0, __v1] of P.iter($.fetchSubjectOfMemberType)) {
@@ -63,7 +63,7 @@ export default async function run(c: Ctx): Promise<void> {
       }
     }
     ($.profile_complete_percent = P.round((P.num((P.num(P.num($.exams_completed)) * P.num(100))) / P.num(P.num($.total_subject))), 2));
-    c.echo("    \t\t\t\t\t   \n    \t\t\t\t\t\t<div class=\"panel panel-body\" style=\"margin-bottom: 10px;\">\n    \t\t\t\t\t\t\t<div class=\"media no-margin-top content-group\">\n    \t\t\t\t\t\t\t\t<div class=\"media-body\">\n    \t\t\t\t\t\t\t\t\t<a href=\"edit_exam_status.php?exam_name=");
+    c.echo("    \t\t\t\t\t   \n    \t\t\t\t\t\t<div class=\"panel panel-body\" style=\"margin-bottom: 10px;\">\n    \t\t\t\t\t\t\t<div class=\"media no-margin-top content-group\">\n    \t\t\t\t\t\t\t\t<div class=\"media-body\">\n    \t\t\t\t\t\t\t\t\t<a href=\"edit_exam_status?exam_name=");
     c.echo(P.htmlspecialchars(P.get($.fetchSubjectOfMemberType, "exam_name")));
     c.echo("&member_type=");
     c.echo(P.htmlspecialchars($.member_type));
@@ -71,7 +71,7 @@ export default async function run(c: Ctx): Promise<void> {
     c.echo(P.htmlspecialchars(P.get($.fetchSubjectOfMemberType, "exam_name")));
     c.echo("</h6>\n    \t\t\t\t\t\t\t\t\t    </a>\n    \t\t\t\t\t\t\t\t\t<span class=\"text-muted\" style=\"font-size:10px;\">Until ");
     c.echo(P.date("d-m-Y"));
-    c.echo("</span>\n    \t\t\t\t\t\t\t\t</div>\n    \n    \t\t\t\t\t\t\t\t<div class=\"media-right media-middle\">\n    \t\t\t\t\t\t\t\t\t<a href=\"edit_exam_status.php?exam_name=");
+    c.echo("</span>\n    \t\t\t\t\t\t\t\t</div>\n    \n    \t\t\t\t\t\t\t\t<div class=\"media-right media-middle\">\n    \t\t\t\t\t\t\t\t\t<a href=\"edit_exam_status?exam_name=");
     c.echo(P.htmlspecialchars(P.get($.fetchSubjectOfMemberType, "exam_name")));
     c.echo("&member_type=");
     c.echo(P.htmlspecialchars($.member_type));
@@ -83,9 +83,9 @@ export default async function run(c: Ctx): Promise<void> {
     c.echo(P.htmlspecialchars($.profile_complete_percent));
     c.echo("%</span>\n    \t\t\t                Completed Progress\n    \t\t\t\t\t\t</div>\n    \t\t\t\t\t\t<div class=\"clearfix\"></div>\n    \t\t\t\t\t\t");
   }
-  c.echo("    \t\t\t\t    </div>\n    \t\t\t\t    \n    \t\t\t\t    <div class=\"col-md-6\">\n    \t\t\t\t        <div class=\"col-md-6\">\n    \t\t\t\t\t        <div class=\"panel\">\n        \t\t\t\t\t\t\t<div class=\"panel-body text-center\">\n        \t\t\t\t\t\t\t\t<div class=\"icon-object border-success text-success\"><i class=\"icon-book\"></i></div>\n        \t\t\t\t\t\t\t\t<h5 class=\"text-semibold\">Badges</h5>\n        \t\t\t\t\t\t\t\t<p class=\"mb-15\">are awarded for participating in various skills such as camping, first aid, community service, adventure, and leadership...</p>\n        \t\t\t\t\t\t\t\t<a href=\"view_member_badges.php?member_details_id=");
+  c.echo("    \t\t\t\t    </div>\n    \t\t\t\t    \n    \t\t\t\t    <div class=\"col-md-6\">\n    \t\t\t\t        <div class=\"col-md-6\">\n    \t\t\t\t\t        <div class=\"panel\">\n        \t\t\t\t\t\t\t<div class=\"panel-body text-center\">\n        \t\t\t\t\t\t\t\t<div class=\"icon-object border-success text-success\"><i class=\"icon-book\"></i></div>\n        \t\t\t\t\t\t\t\t<h5 class=\"text-semibold\">Badges</h5>\n        \t\t\t\t\t\t\t\t<p class=\"mb-15\">are awarded for participating in various skills such as camping, first aid, community service, adventure, and leadership...</p>\n        \t\t\t\t\t\t\t\t<a href=\"view_member_badges?member_details_id=");
   c.echo(P.htmlspecialchars(P.get(c.SESSION, "member_details_id")));
-  c.echo("\" class=\"btn bg-success-400 legitRipple\">Browse Badges</a>\n        \t\t\t\t\t\t\t</div>\n        \t\t\t\t\t\t</div>\n        \t\t\t\t\t</div>\n    \t\t\t\t\t    <div class=\"col-md-6\">\n    \t\t\t\t\t        <div class=\"panel\">\n        \t\t\t\t\t\t\t<div class=\"panel-body text-center\">\n        \t\t\t\t\t\t\t\t<div class=\"icon-object border-danger text-danger\"><i class=\"icon-medal-star\"></i></div>\n        \t\t\t\t\t\t\t\t<h5 class=\"text-semibold\">Achievements</h5>\n        \t\t\t\t\t\t\t\t<p class=\"mb-15\">prestigious awards such as the Rajya Puraskar, Rashtrapati Award, and the Golden Arrow Award for outstanding performance...</p>\n        \t\t\t\t\t\t\t\t<a href=\"view_member_achievements.php?member_details_id=");
+  c.echo("\" class=\"btn bg-success-400 legitRipple\">Browse Badges</a>\n        \t\t\t\t\t\t\t</div>\n        \t\t\t\t\t\t</div>\n        \t\t\t\t\t</div>\n    \t\t\t\t\t    <div class=\"col-md-6\">\n    \t\t\t\t\t        <div class=\"panel\">\n        \t\t\t\t\t\t\t<div class=\"panel-body text-center\">\n        \t\t\t\t\t\t\t\t<div class=\"icon-object border-danger text-danger\"><i class=\"icon-medal-star\"></i></div>\n        \t\t\t\t\t\t\t\t<h5 class=\"text-semibold\">Achievements</h5>\n        \t\t\t\t\t\t\t\t<p class=\"mb-15\">prestigious awards such as the Rajya Puraskar, Rashtrapati Award, and the Golden Arrow Award for outstanding performance...</p>\n        \t\t\t\t\t\t\t\t<a href=\"view_member_achievements?member_details_id=");
   c.echo(P.htmlspecialchars(P.get(c.SESSION, "member_details_id")));
   c.echo("\" class=\"btn bg-danger-400 legitRipple\">Browse Achievements</a>\n        \t\t\t\t\t\t\t</div>\n        \t\t\t\t\t\t</div>\n        \t\t\t\t\t</div>\n    \t\t\t\t       \n                            <div class=\"clearfix\"></div>\n    \t\t\t\t\t    <div class=\"tabbable\">\n\t\t\t\t\t\t\t\t\t<ul class=\"nav nav-tabs nav-justified\">\n\t\t\t\t\t\t\t\t\t\t<li class=\"active\"><a href=\"#basic-justified-tab1\" data-toggle=\"tab\" aria-expanded=\"true\"> New Events</a></li>\n\t\t\t\t\t\t\t\t\t\t<li class=\"\"><a href=\"#basic-justified-tab2\" data-toggle=\"tab\" aria-expanded=\"false\"> Enrolled Events</a></li>\n\t\t\t\t\t\t\t\t\t\t<li class=\"\"><a href=\"#basic-justified-tab3\" data-toggle=\"tab\" aria-expanded=\"false\"> Completed Event</a></li>\n\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t</ul>\n\n\t\t\t\t\t\t\t\t\t<div class=\"tab-content\">\n\t\t\t\t\t\t\t\t\t\t<div class=\"tab-pane active\" id=\"basic-justified-tab1\">\n\t\t\t\t\t\t\t\t\t\t    <table class=\"table table-bordered\" style=\"border:none;\">\n                                                ");
   ($.fetchEventObj = (await B.newObject(c, "User", [])));
@@ -98,7 +98,7 @@ export default async function run(c: Ctx): Promise<void> {
       ($.fetchEventMemberAlreadyEnrolled = (await B.method(c, $.fetchEventObj, "fetchEventMemberAlreadyEnrolled", [$.member_details_id, $.event_master_id])));
       if (P.empty($.fetchEventMemberAlreadyEnrolled)) {
         ($.fetchEvent = (await B.method(c, $.fetchEventObj, "fetchEventMasterBYID", [$.event_master_id])));
-        ($.url = P.cat(P.cat(P.cat(P.cat(P.cat("add_event_attendence.php?event_master_id=", P.get(P.get($.fetchEvent, 0), "event_master_id")), "&member_details_id="), $.member_details_id), "&user_id="), P.get(c.SESSION, "user_id")));
+        ($.url = P.cat(P.cat(P.cat(P.cat(P.cat("add_event_attendence?event_master_id=", P.get(P.get($.fetchEvent, 0), "event_master_id")), "&member_details_id="), $.member_details_id), "&user_id="), P.get(c.SESSION, "user_id")));
         ($.button_name = "Enroll Now");
         ($.btn_color = "#28a745");
         c.echo("                                                            <tr>\n                                                                <td style=\"border:none;\">\n                                                                    <b>");

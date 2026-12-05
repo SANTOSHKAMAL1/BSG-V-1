@@ -68,7 +68,7 @@ export default async function run(c: Ctx): Promise<void> {
       ($.fetchMemberDetails = __v1);
       ($.school_master_id = P.get($.fetchMemberDetails, "school_master_id"));
       ($.fetchSchoolBYID = (await B.method(c, $.fetchReportObj, "fetchSchoolBYID", [$.school_master_id])));
-      c.echo("        \t\t\t\t\t\t\t\t<tr>\r\n        \t\t\t\t\t\t\t\t\t<td><a href=\"print_member_details.php?member_details_id=");
+      c.echo("        \t\t\t\t\t\t\t\t<tr>\r\n        \t\t\t\t\t\t\t\t\t<td><a href=\"print_member_details?member_details_id=");
       c.echo(P.htmlspecialchars(P.get($.fetchMemberDetails, "member_details_id")));
       c.echo("\">");
       c.echo(P.htmlspecialchars(P.get($.fetchMemberDetails, "member_name")));

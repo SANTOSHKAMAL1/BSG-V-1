@@ -33,7 +33,7 @@ export default async function run(c: Ctx): Promise<void> {
         c.echo("\t\t\t\t\t\t\t\t\t<div style=\"color:green; text-align:center; font-weight:500;\">event added successfully.\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t");
       }
     }
-    c.echo("</center>\n\t\t\t\t\t\t\t<form action=\"scouts_guides_actions_file/scouts_guides_user_action.php?f=addEventAttendence\" method=\"POST\" enctype=\"multipart/form-data\">\n\t\t\t\t\t\t\t\t<div class=\"panel-body\">\n\t\t\t\t\t\t\t\t    ");
+    c.echo("</center>\n\t\t\t\t\t\t\t<form action=\"scouts_guides_actions_file/scouts_guides_user_action?f=addEventAttendence\" method=\"POST\" enctype=\"multipart/form-data\">\n\t\t\t\t\t\t\t\t<div class=\"panel-body\">\n\t\t\t\t\t\t\t\t    ");
     ($.fetchEventMasterBYID = (await B.method(c, $.fetchEventMasterBYIDObj, "fetchEventMasterBYID", [$.event_master_id])));
     c.echo("\t\t\t\t\t\t\t\t    <div class=\"well well-sm\">\n\t\t\t\t\t                    <div class=\"tooltip top in\" style=\"display: block; position: relative; margin: 0; padding: 0; z-index: 100;\">\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"tooltip-inner\" style=\"max-width: none;\">\n\t\t\t\t\t\t\t\t\t\t\t\t ");
     c.echo(P.htmlspecialchars(P.get(P.get($.fetchEventMasterBYID, 0), "event_name")));

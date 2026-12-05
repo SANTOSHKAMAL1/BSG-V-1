@@ -8,6 +8,10 @@ import { fixtureData, calls } from './fixtures';
 import { GET, POST } from '@/app/[page]/route';
 import { GET as HOME } from '@/app/route';
 import { setMailer } from '@/lib/mail';
+// @ts-expect-error plain JS module shared with the build scripts
+import { cleanUrls, knownPages } from '../scripts/clean-urls.mjs';
+
+const KNOWN = knownPages();
 
 const ROOT = join(__dirname, '..', '..');           // the PHP site
 const PAGES = join(__dirname, '..', 'content', 'pages');
@@ -16,7 +20,10 @@ const norm = (s: string) => s.replace(/\s+/g, ' ').trim();
 
 beforeAll(() => setDataSource(fixtureData));
 
-/** What Apache+PHP sent for a page with no dynamic code: the file with its includes inlined. */
+/**
+ * What Apache+PHP sent for a page with no dynamic code: the file with its
+ * includes inlined, with links switched to clean URLs (about_us.php -> about_us).
+ */
 function phpOutput(name: string): string {
   let s = readFileSync(join(ROOT, `${name}.php`), 'utf8');
   for (const inc of ['head', 'header', 'footer']) {
@@ -25,8 +32,8 @@ function phpOutput(name: string): string {
     s = s.replace(new RegExp(`<\\?php\\s+include_once\\s+"includes/${inc}\\.php";\\s*\\?>`, 'g'),
       () => (first ? ((first = false), body) : ''));
   }
-  s = s.replace(/^<\?php(?:\s*include(?:_once)?\s*\(?\s*"[^"]+"\s*\)?\s*;)*\s*\?>\s*/, '');
-  return s.replace(/<\?php\s*\?>/g, '');
+  s = s.replace(/^<\?php(?:\s*include(?:_once)?\s*\(?\s*"[^"]+"\s*\)?\s*;|\s*\/\/[^\n]*)*\s*\?>\s*/, '');
+  return cleanUrls(s.replace(/<\?php\s*\?>/g, ''), '', KNOWN);
 }
 
 const dynamicNames = new Set(['index', 'gallery', 'view_images', 'notice', 'boy_girl_program_circular',
@@ -65,7 +72,7 @@ describe('home page', () => {
     const year = currentYear();
     expect(html).toContain(`Published on : ${dmy(`${year}-01-15 10:00:00`)}`);
     expect(dmy(`${year}-01-15 10:00:00`)).toBe(`15/01/${year}`);
-    expect(html).toContain(`boy_girl_program_circular.php?year=${Number(year) - 1}`);
+    expect(html).toContain(`boy_girl_program_circular?year=${Number(year) - 1}`);
     expect(html).toContain('Notice Circular (');
     expect(html).toContain('<a href="app/circular/n5.pdf"');
     expect(html).not.toContain('n1.pdf'); // last year's notice is only a year link
@@ -81,7 +88,7 @@ describe('pages with request input', () => {
   });
 
   it('gallery and images', async () => {
-    expect(await renderPage('gallery', q())).toContain('view_images.php?category_master_id=7');
+    expect(await renderPage('gallery', q())).toContain('view_images?category_master_id=7');
     const imgs = (await renderPage('view_images', q('category_master_id=7')))!;
     expect(imgs).toContain('>Camps & Rallies</h2>');
     expect(imgs).toContain('data-title="Day &quot;1&quot;"');
@@ -90,8 +97,8 @@ describe('pages with request input', () => {
 
   it('publications highlight only the requested year', async () => {
     const html = norm((await renderPage('publications', q('year=2026')))!);
-    expect(html).toContain('href="publications.php?year=2026" class="btn btn_theme btn_md" style="width:100%; background:#1e3b77;"');
-    expect(html).toContain('href="publications.php?year=2025" class="btn btn_theme btn_md" style="width:100%; background:green;"');
+    expect(html).toContain('href="publications?year=2026" class="btn btn_theme btn_md" style="width:100%; background:#1e3b77;"');
+    expect(html).toContain('href="publications?year=2025" class="btn btn_theme btn_md" style="width:100%; background:green;"');
     expect(html).toContain(monthYear('2026-03-01'));
   });
 
@@ -140,16 +147,24 @@ describe('pages with request input', () => {
 describe('routes', () => {
   const ctx = (page: string) => ({ params: Promise.resolve({ page }) });
 
-  it('serves pages at their .php URLs and the home page at /', async () => {
-    const res = await GET(new Request('http://x/about_us.php'), ctx('about_us.php'));
+  it('serves pages at clean URLs and the home page at /', async () => {
+    const res = await GET(new Request('http://x/about_us'), ctx('about_us'));
     expect(res.status).toBe(200);
     expect(res.headers.get('content-type')).toContain('text/html');
     expect(await res.text()).toContain('About & History');
     expect((await HOME(new Request('http://x/'))).status).toBe(200);
   });
 
+  it('redirects old .php addresses permanently, keeping the query', async () => {
+    const res = await GET(new Request('http://x/notice.php?year=2025'), ctx('notice.php'));
+    expect(res.status).toBe(308);
+    expect(res.headers.get('location')).toBe('/notice?year=2025');
+    const home = await GET(new Request('http://x/index.php'), ctx('index.php'));
+    expect(home.headers.get('location')).toBe('/');
+  });
+
   it('returns 404 for unknown pages and path tricks', async () => {
-    for (const p of ['nope.php', '..%2Fpackage.json', 'about_us', '%2e%2e%2fincludes%2fhead.php']) {
+    for (const p of ['nope', '..%2Fpackage.json', 'about_us.html', '%2e%2e%2fincludes%2fhead']) {
       expect((await GET(new Request(`http://x/${p}`), ctx(p))).status).toBe(404);
     }
   });
@@ -157,9 +172,9 @@ describe('routes', () => {
   it('answers 503, not a crash, when the database is down', async () => {
     setDataSource({ ...fixtureData, circulars: () => Promise.reject(new Error('ECONNREFUSED')) });
     try {
-      const res = await GET(new Request('http://x/notice.php'), ctx('notice.php'));
+      const res = await GET(new Request('http://x/notice'), ctx('notice'));
       expect(res.status).toBe(503);
-      expect((await GET(new Request('http://x/about_us.php'), ctx('about_us.php'))).status).toBe(200);
+      expect((await GET(new Request('http://x/about_us'), ctx('about_us'))).status).toBe(200);
     } finally { setDataSource(fixtureData); }
   });
 
@@ -169,7 +184,7 @@ describe('routes', () => {
     const form = new FormData();
     Object.entries({ name: 'Ravi <b>', email: 'ravi@example.com', subject: 'Hi\r\nBcc: x@y.z', message: 'Hello' })
       .forEach(([k, v]) => form.set(k, v));
-    const res = await POST(new Request('http://x/send_mail.php', { method: 'POST', body: form }), ctx('send_mail.php'));
+    const res = await POST(new Request('http://x/send_mail', { method: 'POST', body: form }), ctx('send_mail'));
     expect(await res.text()).toContain("alert(\"Your message has been sent successfully.\")");
     expect(sent[0].subject).toBe('BS&G Karnataka Contact Form - Hi Bcc: x@y.z'); // no header injection
     expect(sent[0].replyTo).toBe('ravi@example.com');

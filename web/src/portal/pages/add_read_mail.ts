@@ -41,7 +41,7 @@ export default async function run(c: Ctx): Promise<void> {
         }
       }
       P.array_push($.user_array, $.chat_unique_id);
-      c.echo("    \t\t\t\t\t\t<div class=\"category-content no-padding\">\n    \t\t\t\t\t\t\t<ul class=\"media-list media-list-linked\">\n    \t\t\t\t\t\t\t\t<li class=\"media\">\n    \t\t\t\t\t\t\t\t\t<a href=\"add_read_mail.php?internal_messages_id=");
+      c.echo("    \t\t\t\t\t\t<div class=\"category-content no-padding\">\n    \t\t\t\t\t\t\t<ul class=\"media-list media-list-linked\">\n    \t\t\t\t\t\t\t\t<li class=\"media\">\n    \t\t\t\t\t\t\t\t\t<a href=\"add_read_mail?internal_messages_id=");
       c.echo(P.htmlspecialchars(P.get($.record, "internal_messages_id")));
       c.echo("\" class=\"media-link\">\n    \t\t\t\t\t\t\t\t\t\t<div class=\"media-left\"><img src=\"assets/images/bsg_logo.png\" class=\"img-circle img-md\" alt=\"\"></div>\n    \t\t\t\t\t\t\t\t\t\t<div class=\"media-body\">\n    \t\t\t\t\t\t\t\t\t\t\t<span class=\"media-heading text-semibold\">");
       c.echo(P.htmlspecialchars(P.get($.record, "subject")));
@@ -133,7 +133,7 @@ export default async function run(c: Ctx): Promise<void> {
   }
   c.echo("\t\t\t\t\t\t\t\t\t</ul>\n                                ");
   if (!P.eq(P.get(P.get($.fetchChatByUniqueId, 0), "chat_status"), "deactive")) {
-    c.echo("\t\t\t\t\t            <form id=\"mailForm\" action=\"scouts_guides_actions_file/scouts_guides_user_action.php?f=addReplyMessage\" method=\"POST\" enctype=\"multipart/form-data\">\n                \t\t\t\t\t<div>\n\t\t\t                    \t    <input type=\"hidden\" id=\"message\" name=\"message\">\n\t\t\t                    \t    <div class=\"mail-container-write\">\n                    \t\t\t\t\t\t<div class=\"summernote\"></div>\n                    \t\t\t\t\t\t<table>\n                        \t\t\t\t\t\t<tr>\n                        \t\t\t\t\t\t    <td colspan=\"2\">\n                \t\t\t\t\t\t\t\t\t\t<input type=\"file\" id=\"fileInput\" name=\"attachment_file[]\" class=\"file-styled\" multiple />\n                \t\t\t\t\t\t\t\t\t</td>\n                \t\t\t\t\t\t\t\t\t<td class=\"text-right\"></td>\n                        \t\t\t\t\t\t</tr>\n                    \t\t\t\t\t\t</table>\n        \t\t\t\t\t\t\t\t\t\n                    \t\t\t\t\t</div>\n                                        <input type=\"hidden\" name=\"chat_unique_id\" value=\"");
+    c.echo("\t\t\t\t\t            <form id=\"mailForm\" action=\"scouts_guides_actions_file/scouts_guides_user_action?f=addReplyMessage\" method=\"POST\" enctype=\"multipart/form-data\">\n                \t\t\t\t\t<div>\n\t\t\t                    \t    <input type=\"hidden\" id=\"message\" name=\"message\">\n\t\t\t                    \t    <div class=\"mail-container-write\">\n                    \t\t\t\t\t\t<div class=\"summernote\"></div>\n                    \t\t\t\t\t\t<table>\n                        \t\t\t\t\t\t<tr>\n                        \t\t\t\t\t\t    <td colspan=\"2\">\n                \t\t\t\t\t\t\t\t\t\t<input type=\"file\" id=\"fileInput\" name=\"attachment_file[]\" class=\"file-styled\" multiple />\n                \t\t\t\t\t\t\t\t\t</td>\n                \t\t\t\t\t\t\t\t\t<td class=\"text-right\"></td>\n                        \t\t\t\t\t\t</tr>\n                    \t\t\t\t\t\t</table>\n        \t\t\t\t\t\t\t\t\t\n                    \t\t\t\t\t</div>\n                                        <input type=\"hidden\" name=\"chat_unique_id\" value=\"");
     c.echo(P.htmlspecialchars(P.get(P.get($.fetchChatByUniqueId, 0), "chat_unique_id")));
     c.echo("\">\n                                        <input type=\"hidden\" name=\"subject\" value=\"");
     c.echo(P.htmlspecialchars(P.get(P.get($.fetchChatByUniqueId, 0), "subject")));
@@ -149,7 +149,7 @@ export default async function run(c: Ctx): Promise<void> {
     }
     c.echo("<br><br>\n                                        ");
     if (P.eq(P.get(P.get($.fetchChatByUniqueId, 0), "from_user_id"), $.user_id)) {
-      c.echo("    \t\t\t                    \t<a href=\"scouts_guides_actions_file/scouts_guides_user_action.php?f=closeTicket&chat_unique_id=");
+      c.echo("    \t\t\t                    \t<a href=\"scouts_guides_actions_file/scouts_guides_user_action?f=closeTicket&chat_unique_id=");
       c.echo(P.htmlspecialchars(P.get(P.get($.fetchChatByUniqueId, 0), "chat_unique_id")));
       c.echo("&internal_messages_id=");
       c.echo(P.htmlspecialchars(P.get(P.get($.fetchChatByUniqueId, 0), "internal_messages_id")));

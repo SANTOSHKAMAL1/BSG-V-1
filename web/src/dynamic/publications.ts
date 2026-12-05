@@ -13,7 +13,7 @@ export async function publications(req: PageRequest): Promise<Slots> {
     years: html`${years.map(r => html`
                         <div class="col-lg-3 mb-2">
                             <a
-                                href="publications.php?year=${raw(r.year)}"
+                                href="publications?year=${raw(r.year)}"
                                 class="btn btn_theme btn_md"
                                 style="width:100%; background:${requested == String(r.year) ? '#1e3b77' : 'green'};"
                             >

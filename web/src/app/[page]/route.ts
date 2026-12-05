@@ -1,24 +1,27 @@
-// Serves every public page at its original URL, e.g. /about_us.php, and the
-// two form handlers that the pages post to.
+// Serves every public page at a clean URL (/about_us) and the two form
+// handlers. Old addresses (/about_us.php) redirect permanently to the clean
+// one, so bookmarks, search results and posted forms keep working.
 import { notFound, pageResponse } from '@/lib/respond';
 import { contactForm, subscribeForm } from '@/lib/mail';
+import { phpRedirect } from '@/lib/urls';
 
 export const dynamic = 'force-dynamic';
 
 type Ctx = { params: Promise<{ page: string }> };
 
 export async function GET(request: Request, ctx: Ctx) {
-  const { page } = await ctx.params;
-  const m = /^(.+)\.php$/.exec(decodeURIComponent(page));
-  if (!m) return notFound();
-  return pageResponse(m[1], request);
+  const page = decodeURIComponent((await ctx.params).page);
+  if (page.endsWith('.php')) return phpRedirect(request);
+  if (page === 'index') return phpRedirect(request);
+  if (page.includes('.')) return notFound();
+  return pageResponse(page, request);
 }
 
 export async function POST(request: Request, ctx: Ctx) {
-  const { page } = await ctx.params;
+  const page = decodeURIComponent((await ctx.params).page).replace(/\.php$/, '');
   const form = await request.formData().catch(() => new FormData());
-  if (page === 'send_mail.php') return contactForm(form);
-  if (page === 'subscribe.php') return subscribeForm(form);
+  if (page === 'send_mail') return contactForm(form);
+  if (page === 'subscribe') return subscribeForm(form);
   // Pages that are only read accept POST too, as Apache/PHP did.
   return GET(request, ctx);
 }

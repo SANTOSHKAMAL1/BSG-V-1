@@ -20,6 +20,28 @@ const LIB = Symbol('User');
 type UserObject = { [LIB]: true };
 
 /** md5 hash -> stored form. */
+/**
+ * bcrypt hashes are 60 characters. Until sql/001-portal-passwords.sql has
+ * widened users.password, keep storing md5 so nobody gets locked out.
+ */
+let bcryptFits: Promise<boolean> | null = null;
+export function resetPasswordColumnCheck() { bcryptFits = null; }
+function passwordColumnFitsBcrypt(): Promise<boolean> {
+  bcryptFits ??= list("SELECT CHARACTER_MAXIMUM_LENGTH AS len FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'users' AND COLUMN_NAME = 'password'", [])
+    .then(rows => {
+      const ok = Number(rows[0]?.len ?? 0) >= 60;
+      if (!ok) console.warn('[portal] users.password is too short for bcrypt; run sql/001-portal-passwords.sql. Passwords stay md5 until then.');
+      return ok;
+    })
+    .catch(() => { bcryptFits = null; return false; });
+  return bcryptFits;
+}
+
+/** md5 hash -> the value to store: bcrypt when the column can hold it. */
+export async function storedPassword(md5hex: unknown): Promise<string> {
+  return (await passwordColumnFitsBcrypt()) ? hashPassword(md5hex) : str(md5hex);
+}
+
 export function hashPassword(md5hex: unknown): string {
   return bcrypt.hashSync(str(md5hex), 10);
 }
@@ -56,7 +78,9 @@ async function findLogin(mobile: unknown, md5hex: unknown) {
   for (const row of rows) {
     const { ok, legacy } = checkPassword(str(md5hex), str(row.password));
     if (!ok) continue;
-    if (legacy) await affected('UPDATE users SET password = ? WHERE `user_id` = ?', [hashPassword(md5hex), str(row.user_id)]);
+    if (legacy && await passwordColumnFitsBcrypt()) {
+      await affected('UPDATE users SET password = ? WHERE `user_id` = ?', [hashPassword(md5hex), str(row.user_id)]);
+    }
     return [row];
   }
   return [];
@@ -74,7 +98,7 @@ export async function method(c: Ctx, obj: any, name: string, args: unknown[]): P
   if (name in PASSWORD_ARG) {
     args = [...args];
     const i = PASSWORD_ARG[name];
-    args[i] = hashPassword(args[i]);
+    args[i] = await storedPassword(args[i]);
     if (name === 'changePassword' && str(c.SESSION.role) !== 'super_admin') args[1] = c.SESSION.user_id;
   }
   const fn = (lib as Record<string, any>)[name];

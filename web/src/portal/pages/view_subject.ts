@@ -28,7 +28,7 @@ export default async function run(c: Ctx): Promise<void> {
       c.echo(P.htmlspecialchars($.member_type));
       c.echo("</td>\r\n\t\t\t\t\t\t\t\t\t\t\t<td>");
       c.echo(($.exam_name = P.get($.records, "exam_name")));
-      c.echo("</td>\r\n\t\t\t\t\t\t\t\t\t\t\t<td><a href=\"view_subject_details.php?member_type=");
+      c.echo("</td>\r\n\t\t\t\t\t\t\t\t\t\t\t<td><a href=\"view_subject_details?member_type=");
       c.echo(P.htmlspecialchars($.member_type));
       c.echo("&exam_name=");
       c.echo(P.htmlspecialchars($.exam_name));

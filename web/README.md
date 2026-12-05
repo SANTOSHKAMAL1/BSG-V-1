@@ -1,8 +1,15 @@
 # BSG Karnataka website (Next.js)
 
-The public website, moved from plain PHP to **Next.js 16 + MySQL**. Every page
-keeps its URL (`/about_us.php`, `/notice.php?year=2025`, …) and its exact HTML,
-CSS and JavaScript, so the site looks and behaves as before.
+The whole site, moved from plain PHP to **Next.js 16 + MySQL**: the English
+site, the Kannada site (`/kannada/`) and the member portal (`/app/`). No request
+reaches PHP any more. Every page keeps its exact HTML, CSS and JavaScript, so
+the site looks and behaves as before.
+
+Addresses are clean: `/about_us`, `/notice?year=2025`, `/kannada/events`,
+`/app/dashboard`. Old `.php` addresses (bookmarks, search results, forms) get a
+permanent redirect (308, which keeps POSTed forms working) to the new one, and
+`index.php` goes to its folder (`/kannada/index.php` -> `/kannada/`). The PHP
+files are kept in the repository for reference only.
 
 ## What changed
 
@@ -13,12 +20,29 @@ CSS and JavaScript, so the site looks and behaves as before.
 | Request values shown on pages | Printed raw (e.g. `region_info.php?cubs=<script>…`) | HTML-escaped |
 | Contact / subscribe forms | PHP `mail()` | SMTP via nodemailer; subject can't inject mail headers |
 | Database down | PHP warnings in the page | Database pages answer 503 "try again"; other pages keep working |
-| Tests | none | 217 tests (`npm test`) |
+| Tests | none | 236 tests (`npm test`), plus 2 that compare every page with a saved copy of the live Kannada site |
 
-The member portal **`/app/*`** is converted too (see "Member portal" below)
-and is switched on with `PORTAL_ENGINE=next`. Until then it is proxied to the PHP
-server, like the Kannada site **`/kannada/*`** and `register_success.php`, which
-are not migrated yet.
+## Kannada site (`/kannada`)
+
+The PHP source of the Kannada site was lost with the damaged drive, so its 149
+pages were rebuilt from what the live site serves: `scripts/crawl-kannada.mjs`
+saves every page and file, `scripts/import-kannada.mjs` turns them into
+templates (`content/kannada/shell/` and `content/kannada/pages/`) and copies the
+images, CSS and JS to `../kannada/`. Three pages read the database or the URL
+(`src/dynamic/kannada.ts`): `register` (district and state lists, error
+messages), `region_info` and `state_officers_information`. Tests check them
+against saved live pages byte for byte (`tests/kannada.test.ts`).
+
+Fixed on the way: the Kannada register form posted to `/kannada/app/...`,
+which does not exist; it now posts to the portal.
+
+To import again after the live site changes:
+
+```bash
+node scripts/crawl-kannada.mjs /tmp/kn       # needs the live site
+node scripts/import-kannada.mjs /tmp/kn
+node scripts/apply-clean-urls.mjs
+```
 
 ## Member portal (`/app`)
 
@@ -49,13 +73,17 @@ report and add-event action made every user look like a school or local associat
 the gallery upload and progress-card PDF (GD and TCPDF) are rebuilt with sharp
 and pdf-lib; Excel imports use SheetJS.
 
-Switching over:
+The converted portal is the default. Before going live:
 
-1. Run `sql/001-portal-passwords.sql` on the database.
-2. Set `PORTAL_ENGINE=next`, `SESSION_SECRET`, `UPLOAD_ROOT` (the folder with
-   the portal's `gallery/`, `circular/`, `progress_card/`, … uploads) and
+1. Run `sql/001-portal-passwords.sql` on the database. It widens
+   `users.password` for bcrypt; until it is run, passwords stay md5 (a warning
+   is logged) so nobody is locked out.
+2. Set `SESSION_SECRET`, `UPLOAD_ROOT` (the folder with the portal's
+   `gallery/`, `circular/`, `progress_card/`, … uploads) and
    `GOOGLE_MAPS_API_KEY`, then rebuild and restart.
 3. Everyone logs in again once (sessions don't carry over from PHP).
+
+To fall back to the PHP portal, set `PORTAL_ENGINE=php` and `LEGACY_ORIGIN`.
 
 Not checked against the real database (none was available while converting):
 run through each role's menu once on a staging copy before switching.
@@ -65,11 +93,14 @@ run through each role's menu once on a staging copy before switching.
 ```
 content/shell/      head.html, header.html, footer.html (shared by every page)
 content/pages/      one template per page; edit these to change page content
+content/kannada/    the same for the Kannada site
 src/dynamic/        code for the 11 pages that read the database or the URL
 src/lib/data.ts     all SQL
-src/app/            routes: "/" and "/<page>.php" (GET; POST for the two forms), /app/... (portal)
+src/app/            routes: "/", "/<page>", /kannada/..., /app/... (portal)
 src/portal/         member portal: pages/, overrides/ (hand-written), runtime/, lib.ts, access.ts
-scripts/            sync-public.mjs (copies ../assets etc. into public/),
+scripts/            sync-public.mjs (copies ../assets, ../kannada etc. into public/),
+                    clean-urls.mjs + apply-clean-urls.mjs (links without .php),
+                    crawl-kannada.mjs + import-kannada.mjs (Kannada site),
                     migrate-from-php.mjs, php2ts/ (the one-time conversions, kept for reference)
 sql/                database changes to run before deploying
 tests/              page, data and form tests
@@ -84,19 +115,22 @@ when that module sets `if:x`.
 Needs Node 20.9+ (Node 22 LTS recommended) and the existing MySQL database.
 
 ```bash
-cp .env.example .env.local   # fill in DB_*, SMTP_*, LEGACY_ORIGIN
+cp .env.example .env.local   # fill in DB_*, SMTP_*, SESSION_SECRET
 npm install
 npm test
 npm run build
 npm start                    # http://localhost:3000
 ```
 
-`npm run build`/`dev` first copy `../assets`, `../comming_soon_page` and the
-root `.html` files into `public/` so images, CSS and JS keep their URLs.
+`npm run build`/`dev` first copy `../assets`, `../kannada`, `../comming_soon_page`
+and the root `.html` files into `public/` so images, CSS and JS keep their URLs.
 
 ## Deploying
 
 Run it on any Node host (a VPS, Render, Railway, or a cPanel host with
-"Setup Node.js App") and point the domain at it. Keep the PHP site running on
-another hostname (for example `portal.bsgkarnataka.in`) and set
-`LEGACY_ORIGIN` to it, so `/app` and `/kannada` continue to work.
+"Setup Node.js App") and point the domain at it. PHP is no longer needed.
+
+PDFs are not in git (they are too large), so copy these folders from the
+current server before building: `document/`, `kannada/document/` and the
+portal's uploads (`app/circular/`, `app/gallery/`, `app/progress_card/`, …, or
+point `UPLOAD_ROOT` at them).

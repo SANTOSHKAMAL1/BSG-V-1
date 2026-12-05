@@ -1,18 +1,17 @@
 import type { NextConfig } from 'next';
 
-// The member portal (/app), the Kannada site and the post-registration page
-// still run on the PHP server until they are migrated. Requests for them are
-// proxied there, so links, forms, logins and uploaded files keep working.
+// Everything runs here: the public site, the Kannada site (/kannada/) and the
+// member portal (/app/). As a fallback, PORTAL_ENGINE=php with LEGACY_ORIGIN
+// set sends /app back to the old PHP server.
 const LEGACY_ORIGIN = (process.env.LEGACY_ORIGIN ?? '').replace(/\/$/, '');
-// PORTAL_ENGINE=next serves /app from the converted portal (src/portal) instead.
-const PORTAL_IN_NEXT = process.env.PORTAL_ENGINE === 'next';
+const PORTAL_ON_PHP = process.env.PORTAL_ENGINE === 'php' && LEGACY_ORIGIN !== '';
 
 // Pin the project root so builds don't depend on the shell's working directory.
 const ROOT = import.meta.dirname;
 
 const config: NextConfig = {
   poweredByHeader: false,
-  // Keep "/app/" and "/app/scouts_guides_logout/" as they are: the portal's
+  // Keep "/app/", "/kannada/" and "/app/scouts_guides_logout/" as they are:
   // relative links resolve against them, as they did on Apache.
   skipTrailingSlashRedirect: true,
   turbopack: { root: ROOT },
@@ -22,16 +21,8 @@ const config: NextConfig = {
   // Native image library used by the portal's gallery upload.
   serverExternalPackages: ['sharp'],
   async rewrites() {
-    if (!LEGACY_ORIGIN) return [];
-    return {
-      beforeFiles: [
-        ...(PORTAL_IN_NEXT ? [] : [{ source: '/app/:path*', destination: `${LEGACY_ORIGIN}/app/:path*` }]),
-        { source: '/kannada/:path*', destination: `${LEGACY_ORIGIN}/kannada/:path*` },
-        { source: '/register_success.php', destination: `${LEGACY_ORIGIN}/register_success.php` },
-      ],
-      afterFiles: [],
-      fallback: [],
-    };
+    if (!PORTAL_ON_PHP) return [];
+    return { beforeFiles: [{ source: '/app/:path*', destination: `${LEGACY_ORIGIN}/app/:path*` }], afterFiles: [], fallback: [] };
   },
   async headers() {
     return [

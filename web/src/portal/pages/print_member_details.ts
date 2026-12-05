@@ -211,7 +211,7 @@ export default async function run(c: Ctx): Promise<void> {
       c.echo("                                </table><br>\n                                ");
     }
   }
-  c.echo("\t\t\t\t\t\t\t\t<p>&nbsp;</p>\n\t\t\t\t\t\t\t\t<center>This is a Computer Generated Document</center>\n\t\t\t\t\t\t\t\t<div class=\"clearfix\"></div>\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t<div class=\"noprint\">\n\t\t\t\t\t\t\t\t    <a href=\"create_member_report_card_pdf.php?member_details_id=");
+  c.echo("\t\t\t\t\t\t\t\t<p>&nbsp;</p>\n\t\t\t\t\t\t\t\t<center>This is a Computer Generated Document</center>\n\t\t\t\t\t\t\t\t<div class=\"clearfix\"></div>\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t<div class=\"noprint\">\n\t\t\t\t\t\t\t\t    <a href=\"create_member_report_card_pdf?member_details_id=");
   c.echo(P.htmlspecialchars($.member_details_id));
   c.echo("\" class=\"btn btn-primary\" style=\"width:10%\" target=\"_blank\">Download</a>\t\t\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t<div class=\"noprint\">\n\t\t\t\t\t\t\t\t\t<button type=\"submit\" onclick=\"window.print()\" id=\"noprint\" class=\"btn btn-primary\" style=\"width:10%; float:right; margin-top:-45px;\">Print<i class=\"icon-arrow-right14 position-right\"></i></button>\t\t\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t<p>&nbsp;</p>\n\t\t\t\t\t\t\t\t<p>&nbsp;</p>\n\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<!-- /basic layout -->\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t<!-- /dashboard content -->\n\t\t\t</div>\n\t\t\t<!-- /main content -->\n\t\t</div>\n\t\t<!-- /page content -->\n\t</div>\n\t<!-- /page container -->\n\n</body>\n</html>");
 }

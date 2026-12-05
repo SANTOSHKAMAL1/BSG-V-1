@@ -10,6 +10,7 @@ import sharp from 'sharp';
 import { setExecutor } from '@/portal/runtime/db';
 import { handlePortal, decide } from '@/portal/handler';
 import { writeSession } from '@/portal/runtime/session';
+import { resetPasswordColumnCheck } from '@/portal/runtime/bridge';
 import { pages } from '@/portal/pages/_registry';
 
 const md5 = (s: string) => createHash('md5').update(s).digest('hex');
@@ -19,32 +20,57 @@ process.env.UPLOAD_ROOT = UPLOADS;
 type Query = { sql: string; params: unknown[] };
 let queries: Query[] = [];
 let answer: (sql: string, params: unknown[]) => any = () => [];
+let columnLength = '255'; // users.password, as after sql/001-portal-passwords.sql
 
 beforeAll(() => {
   setExecutor(async (sql, params) => {
     queries.push({ sql, params });
     const r = answer(sql, params);
     if (r !== undefined) return r;
+    if (/information_schema/.test(sql)) return [{ len: columnLength }];
     return /^\s*(UPDATE|DELETE)/i.test(sql) ? { affectedRows: 1 } : /^\s*INSERT/i.test(sql) ? { insertId: 1, affectedRows: 1 } : [];
   });
 });
-beforeEach(() => { queries = []; answer = () => undefined; });
+beforeEach(() => { queries = []; answer = () => undefined; columnLength = '255'; resetPasswordColumnCheck(); });
 
 const cookieFor = (s: Record<string, any>) => writeSession(s, false).split(';')[0];
 const admin = { user_id: '1', user_name: 'admin', member_details_id: '1', role: 'super_admin' };
 const member = { user_id: '42', user_name: 'asha', member_details_id: '7', role: 'member' };
 
-async function get(path: string, session?: Record<string, any>) {
-  const url = new URL('http://localhost/app/' + path);
+/** Tests name scripts by their PHP file; the portal serves them at clean URLs. */
+const clean = (path: string) => path.replace(/(^|\/)index\.php/, '$1').replace(/\.php(?=\?|$)/, '');
+
+async function get(path: string, session?: Record<string, any>, raw = false) {
+  const url = new URL('http://localhost/app/' + (raw ? path : clean(path)));
   const req = new Request(url, { headers: session ? { cookie: cookieFor(session) } : {} });
   return handlePortal(req, url.pathname.replace(/^\/app\/?/, '').split('/').filter(Boolean));
 }
 async function post(path: string, body: FormData | URLSearchParams, session?: Record<string, any>) {
-  const url = new URL('http://localhost/app/' + path);
+  const url = new URL('http://localhost/app/' + clean(path));
   const req = new Request(url, { method: 'POST', body, headers: session ? { cookie: cookieFor(session) } : {} });
   return handlePortal(req, url.pathname.replace(/^\/app\/?/, '').split('/').filter(Boolean));
 }
 const ACTION = 'scouts_guides_actions_file/scouts_guides_user_action.php';
+
+describe('addresses', () => {
+  it('redirects old .php addresses to clean ones, keeping POST', async () => {
+    const res = await get('add_state.php?x=1', admin, true);
+    expect(res.status).toBe(308);
+    expect(res.headers.get('location')).toBe('/app/add_state?x=1');
+    expect((await get('index.php', undefined, true)).headers.get('location')).toBe('/app/');
+    expect((await get('scouts_guides_logout/index.php', undefined, true)).headers.get('location')).toBe('/app/scouts_guides_logout/');
+  });
+  it('adds the slash to folders, which relative links need', async () => {
+    const url = new URL('http://localhost/app/scouts_guides_logout');
+    const res = await handlePortal(new Request(url), ['scouts_guides_logout']);
+    expect(res.headers.get('location')).toBe('/app/scouts_guides_logout/');
+  });
+  it('prints clean links in pages', async () => {
+    const html = await (await get('dashboard.php', admin)).text();
+    expect(html).toContain('href="add_state"');
+    expect(html).not.toMatch(/href="[a-z_]+\.php/);
+  });
+});
 
 describe('access rules', () => {
   it('sends visitors to the login page', () => {
@@ -72,8 +98,8 @@ describe('access rules', () => {
   });
   it('rejects a tampered session cookie', async () => {
     const forged = cookieFor(member).replace(/\.[^.]+$/, '.AAAA');
-    const url = new URL('http://localhost/app/member_dashboard.php');
-    const res = await handlePortal(new Request(url, { headers: { cookie: forged } }), ['member_dashboard.php']);
+    const url = new URL('http://localhost/app/member_dashboard');
+    const res = await handlePortal(new Request(url, { headers: { cookie: forged } }), ['member_dashboard']);
     expect(res.status).toBe(302);
     expect(res.headers.get('location')).toBe('/app/scouts_guides_logout/');
   });
@@ -89,23 +115,33 @@ describe('login and passwords', () => {
   it('logs in with an old md5 password and upgrades it to bcrypt', async () => {
     answer = sql => (/FROM `users`/.test(sql) ? [row(md5('secret'))] : undefined);
     const res = await post(`${ACTION}?f=userLoginValidation`, new URLSearchParams({ mobile_no: '9999', password: 'secret' }));
-    expect(res.headers.get('location')).toBe('../member_dashboard.php?auth=s');
+    expect(res.headers.get('location')).toBe('../member_dashboard?auth=s');
     expect(res.headers.get('set-cookie')).toMatch(/^bsg_portal=.+HttpOnly; SameSite=Strict/);
     const upgrade = queries.find(q => /UPDATE users SET password/.test(q.sql))!;
     expect(bcrypt.compareSync(md5('secret'), String(upgrade.params[0]))).toBe(true);
     expect(upgrade.params[1]).toBe('42');
   });
 
+  it('keeps md5 while users.password is too short for bcrypt', async () => {
+    columnLength = '50';
+    answer = sql => (/FROM `users`/.test(sql) ? [row(md5('secret'))] : undefined);
+    const res = await post(`${ACTION}?f=userLoginValidation`, new URLSearchParams({ mobile_no: '9999', password: 'secret' }));
+    expect(res.headers.get('location')).toBe('../member_dashboard?auth=s');
+    expect(queries.some(q => /UPDATE users SET password/.test(q.sql))).toBe(false);
+    await post(`${ACTION}?f=changePassword`, new URLSearchParams({ password: 'n3w' }), member);
+    expect(queries.find(q => /UPDATE users SET password/.test(q.sql))!.params[0]).toBe(md5('n3w'));
+  });
+
   it('logs in with a bcrypt password', async () => {
     answer = sql => (/FROM `users`/.test(sql) ? [{ ...row(bcrypt.hashSync(md5('secret'), 4)), role: 'school' }] : undefined);
     const res = await post(`${ACTION}?f=userLoginValidation`, new URLSearchParams({ mobile_no: '9999', password: 'secret' }));
-    expect(res.headers.get('location')).toBe('../dashboard.php?auth=s');
+    expect(res.headers.get('location')).toBe('../dashboard?auth=s');
   });
 
   it('refuses a wrong password and keeps SQL out of the query text', async () => {
     answer = sql => (/FROM `users`/.test(sql) ? [row(md5('secret'))] : undefined);
     const res = await post(`${ACTION}?f=userLoginValidation`, new URLSearchParams({ mobile_no: "' OR '1'='1", password: "' OR '1'='1" }));
-    expect(res.headers.get('location')).toBe('../index.php?auth=f');
+    expect(res.headers.get('location')).toBe('../?auth=f');
     expect(queries[0].sql).not.toContain("'1'='1");
     expect(queries[0].params).toEqual(["' OR '1'='1"]);
   });
@@ -115,12 +151,12 @@ describe('login and passwords', () => {
     const body = (p: string) => new URLSearchParams({ mobile_no: '5555', password: p });
     for (let i = 0; i < 10; i++) await post(`${ACTION}?f=userLoginValidation`, body('wrong'));
     const res = await post(`${ACTION}?f=userLoginValidation`, body('secret'));
-    expect(res.headers.get('location')).toBe('../index.php?auth=f');
+    expect(res.headers.get('location')).toBe('../?auth=f');
   });
 
   it('changes only the signed-in user\'s password, stored as bcrypt', async () => {
     const res = await post(`${ACTION}?f=changePassword`, new URLSearchParams({ password: 'n3w', user_id: '1' }), member);
-    expect(res.headers.get('location')).toBe('../change_password.php?auth=s');
+    expect(res.headers.get('location')).toBe('../change_password?auth=s');
     const q = queries.find(x => /UPDATE users SET password/.test(x.sql))!;
     expect(q.params[1]).toBe('42');
     expect(bcrypt.compareSync(md5('n3w'), String(q.params[0]))).toBe(true);
@@ -128,7 +164,7 @@ describe('login and passwords', () => {
 
   it('logs out by clearing the cookie', async () => {
     const res = await get('scouts_guides_logout/', member);
-    expect(res.headers.get('location')).toBe('../index.php?auth=lo');
+    expect(res.headers.get('location')).toBe('../?auth=lo');
     expect(res.headers.get('set-cookie')).toMatch(/Max-Age=0/);
   });
 });
@@ -207,7 +243,7 @@ describe('uploads', () => {
     form.append('image_path[]', new File([png], 'camp.png', { type: 'image/png' }));
     form.append('image_path[]', new File([Buffer.from('<?php echo 1;')], 'evil.php', { type: 'image/png' }));
     const res = await post(`${ACTION}?f=addGallery`, form, admin);
-    expect(res.headers.get('location')).toBe('../add_gallery.php?auth=s');
+    expect(res.headers.get('location')).toBe('../add_gallery?auth=s');
     const saved = readdirSync(join(UPLOADS, 'gallery'));
     expect(saved).toHaveLength(1);
     expect(saved[0]).toMatch(/^\d{17}_0\.png$/);
@@ -254,7 +290,7 @@ describe('report card PDF', () => {
     };
     const res = await get('create_member_report_card_pdf.php?member_details_id=7', admin);
     const loc = res.headers.get('location')!;
-    expect(loc).toMatch(/^view_pdf\.php\?file=\d{14}\.pdf$/);
+    expect(loc).toMatch(/^view_pdf\?file=\d{14}\.pdf$/);
     const file = join(UPLOADS, 'progress_card', loc.split('=')[1]);
     expect(existsSync(file)).toBe(true);
     expect(readFileSync(file).subarray(0, 5).toString()).toBe('%PDF-');

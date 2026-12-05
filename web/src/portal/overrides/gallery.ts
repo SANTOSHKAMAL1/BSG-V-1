@@ -50,5 +50,5 @@ export async function addGallery(c: Ctx): Promise<void> {
       added = await lib.addGallery(category_master_id, name, description, newName, user_id, created_date, 'yes');
     }
   }
-  c.header(P.truthy(added) ? 'Location:../add_gallery.php?auth=s' : 'Location:../add_gallery.php?auth=f');
+  c.header(P.truthy(added) ? 'Location:../add_gallery?auth=s' : 'Location:../add_gallery?auth=f');
 }

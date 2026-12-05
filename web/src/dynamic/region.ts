@@ -5,7 +5,7 @@ import { html, raw } from '@/lib/html';
 import type { PageRequest, Slots } from '@/lib/render';
 
 // Map region codes used by the home-page map to district association names.
-const REGION_NAMES: Record<string, string> = {
+export const REGION_NAMES: Record<string, string> = {
   BANGALORE_RURAL: 'Bengaluru Rural',
   BANGALORE_URBAN: 'Bruhat Bengaluru Mahanagara Palike',
   DAKSHINA_KANNADA: 'DAKSHINA KANNADA',

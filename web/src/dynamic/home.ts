@@ -63,9 +63,9 @@ export async function home(): Promise<Slots> {
 
   return {
     scrolling: raw(headings.map(h => '⭐ ' + h.name).join(' | ')),
-    boyGirl: html`${boyGirl.current.map(r => circularItem(r, ind))}${yearLinks('boy_girl_program_circular.php', 'Boy-Girl Program Circular(', boyGirl.years, ind)}`,
-    adult: html`${adult.current.map(r => circularItem(r, ind))}${yearLinks('adult_training_circular.php', 'Adult Training Circular(', adult.years, ind)}`,
+    boyGirl: html`${boyGirl.current.map(r => circularItem(r, ind))}${yearLinks('boy_girl_program_circular', 'Boy-Girl Program Circular(', boyGirl.years, ind)}`,
+    adult: html`${adult.current.map(r => circularItem(r, ind))}${yearLinks('adult_training_circular', 'Adult Training Circular(', adult.years, ind)}`,
     noticeCurrent: html`${notice.current.map(r => circularItem(r, '                            '))}`,
-    noticeYears: yearLinks('notice.php', 'Notice Circular (', notice.years, '                            '),
+    noticeYears: yearLinks('notice', 'Notice Circular (', notice.years, '                            '),
   };
 }

@@ -11,6 +11,10 @@ mkdirSync(PUBLIC, { recursive: true });
 for (const dir of ['assets', 'comming_soon_page']) {
   if (existsSync(join(ROOT, dir))) cpSync(join(ROOT, dir), join(PUBLIC, dir), { recursive: true, force: true });
 }
+// The Kannada site's CSS, JS, images and documents are served under /kannada/.
+if (existsSync(join(ROOT, 'kannada'))) {
+  cpSync(join(ROOT, 'kannada'), join(PUBLIC, 'kannada'), { recursive: true, force: true });
+}
 // The member portal's theme (CSS, JS, fonts, images) is served at /app/assets.
 if (existsSync(join(ROOT, 'app', 'assets'))) {
   cpSync(join(ROOT, 'app', 'assets'), join(PUBLIC, 'app', 'assets'), { recursive: true, force: true });

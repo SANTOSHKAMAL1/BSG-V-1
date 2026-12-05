@@ -15,5 +15,5 @@ export default async function run(c: Ctx): Promise<void> {
   ($.user_id = P.get(c.SESSION, "user_id"));
   (await B.fn(c, "session_destroy", []));
   (await B.fn(c, "session_unset", []));
-  (await B.fn(c, "header", ["Location:../index.php?auth=lo"]));
+  (await B.fn(c, "header", ["Location:../?auth=lo"]));
 }

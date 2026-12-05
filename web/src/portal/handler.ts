@@ -6,18 +6,26 @@ import { readSession, writeSession } from './runtime/session';
 import { serveUpload } from './runtime/files';
 import { signedIn } from './runtime/bridge';
 import { pages } from './pages/_registry';
+import { cleanPath } from '@/lib/urls';
 import { PUBLIC_PAGES, PUBLIC_ACTIONS, PAGE_ROLES, ACTION_ROLES } from './access';
 
 const ACTION_FILE = 'scouts_guides_actions_file/scouts_guides_user_action.php';
 
-/** Path under /app -> PHP file name, the way Apache mapped it. */
-export function scriptFor(segments: string[]): string | null {
+/**
+ * Path under /app -> the PHP file it runs. Addresses are clean (/app/dashboard,
+ * /app/scouts_guides_logout/); "redirect" is set for old .php addresses and for
+ * folders asked for without their trailing slash.
+ */
+export function scriptFor(segments: string[], pathname = ''): { rel: string; redirect?: string } | null {
   const parts = segments.map(s => decodeURIComponent(s));
-  if (parts.some(p => p === '' || p === '.' || p === '..' || p.includes('\\'))) return null;
+  if (parts.some(p => p === '' || p === '.' || p === '..' || p.includes(String.fromCharCode(92)))) return null; // no backslashes
   const rel = parts.join('/');
-  if (rel === '') return 'index.php';
-  if (pages[rel]) return rel;
-  if (pages[rel + '/index.php']) return rel + '/index.php';
+  const folder = (r: string) => (pathname.endsWith('/') ? { rel: r } : { rel: r, redirect: pathname + '/' });
+  if (rel === '') return folder('index.php');
+  if (rel.endsWith('.php')) return pages[rel] ? { rel, redirect: '/app/' + cleanPath(rel) } : null;
+  if (rel === 'index' || rel.endsWith('/index')) return pages[rel + '.php'] ? { rel: rel + '.php', redirect: '/app/' + cleanPath(rel) } : null;
+  if (pages[rel + '.php']) return { rel: rel + '.php' };
+  if (pages[rel + '/index.php']) return folder(rel + '/index.php');
   return null;
 }
 
@@ -43,16 +51,14 @@ const FORBIDDEN_PAGE = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>
 
 export async function handlePortal(request: Request, segments: string[]): Promise<Response> {
   const url = new URL(request.url);
-  const rel = scriptFor(segments);
-  if (!rel) {
+  const script = scriptFor(segments, url.pathname);
+  if (!script) {
     const file = await serveUpload(segments.map(s => decodeURIComponent(s)).join('/'));
     return file ?? new Response('Not found', { status: 404 });
   }
-
-  // Apache sent /app and /app/folder to the trailing-slash form; relative links need it.
-  if ((rel === 'index.php' || rel.endsWith('/index.php')) && !/\.php$/.test(url.pathname) && !url.pathname.endsWith('/')) {
-    return new Response(null, { status: 301, headers: { Location: url.pathname + '/' + url.search } });
-  }
+  // 308 keeps POST bodies, so forms that still post to x.php work.
+  if (script.redirect) return new Response(null, { status: 308, headers: { Location: script.redirect + url.search } });
+  const rel = script.rel;
 
   const session = readSession(request.headers.get('cookie'));
   const secure = url.protocol === 'https:' || request.headers.get('x-forwarded-proto') === 'https';

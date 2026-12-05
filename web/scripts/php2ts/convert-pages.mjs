@@ -10,6 +10,7 @@
 import Engine from 'php-parser';
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
 import { join, posix } from 'node:path';
+import { cleanUrls, knownPages } from '../clean-urls.mjs';
 
 const APP = join(import.meta.dirname, '..', '..', '..', 'app');
 const OUT = join(import.meta.dirname, '..', '..', 'src', 'portal', 'pages');
@@ -391,13 +392,17 @@ const files = [
 ];
 
 mkdirSync(OUT, { recursive: true });
+const KNOWN = knownPages();
 const registry = [];
 let failed = 0;
 for (const rel of files) {
   const { code, problems } = convertFile(rel);
   if (problems.length) { failed++; console.log('NOT CONVERTED', problems.join('; ')); continue; }
   const mod = rel.replace(/\.php$/, '').replace(/[^a-zA-Z0-9]+/g, '_');
-  writeFileSync(join(OUT, mod + '.ts'), code);
+  // Links, form actions and redirects use clean URLs (x instead of x.php).
+  // Included files (menu, title, footer) print links for the page that includes them, in app/.
+  const scriptDir = posix.dirname(rel) === '.' || rel.startsWith('scouts_guides_includes_file/') ? 'app' : 'app/' + posix.dirname(rel);
+  writeFileSync(join(OUT, mod + '.ts'), cleanUrls(code, scriptDir, KNOWN, before => /B\.include\(c, "$/.test(before)));
   registry.push([rel, mod]);
 }
 writeFileSync(join(OUT, '_registry.ts'),

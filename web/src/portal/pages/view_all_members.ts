@@ -53,7 +53,7 @@ export default async function run(c: Ctx): Promise<void> {
   c.echo(" MEMBERS AVAILABLE\r\n\t\t\t\t\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"tooltip-arrow\" style=\"bottom: -4px;\"></div>\r\n\t\t\t\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t\t<table class=\"table datatable-button-html5-basic\">\r\n\t\t\t\t\t\t\t\t\t<thead>\r\n\t\t\t\t\t\t\t\t\t\t<tr>\r\n\t\t\t\t\t\t\t\t\t\t    <th>Member Name</th>\r\n\t\t\t\t\t\t\t\t\t\t\t<th>DOB</th>\r\n\t\t\t\t\t\t\t\t\t\t\t<th>District</th>\r\n\t\t\t\t\t\t\t\t\t\t\t<th>Local Association</th>\r\n\t\t\t\t\t\t\t\t\t\t\t<th>School</th>\r\n\t\t\t\t\t\t\t\t\t\t\t<th>Group</th>\r\n\t\t\t\t\t\t\t\t\t\t\t<th>Unit Leader</th>\r\n\t\t\t\t\t\t\t\t\t\t\t<th>DOJ</th>\r\n\t\t\t\t\t\t\t\t\t\t</tr>\r\n\t\t\t\t\t\t\t\t\t</thead>\r\n\t\t\t\t\t\t\t\t\t<tbody>\r\n\t\t\t\t\t\t\t\t\t");
   for (const [__k0, __v1] of P.iter($.fetchAllMembers)) {
     ($.records = __v1);
-    c.echo("\t\t\t\t\t\t\t\t\t\t<tr>\r\n\t\t\t\t\t\t\t\t\t\t\t<td><a href=\"member_print.php?member_details_id=");
+    c.echo("\t\t\t\t\t\t\t\t\t\t<tr>\r\n\t\t\t\t\t\t\t\t\t\t\t<td><a href=\"member_print?member_details_id=");
     c.echo(P.htmlspecialchars(P.get($.records, "member_details_id")));
     c.echo("\">");
     c.echo(P.htmlspecialchars(P.get($.records, "member_name")));

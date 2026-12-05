@@ -11,7 +11,7 @@ export async function gallery(): Promise<Slots> {
                         <div class="gallery-card">
 
                             <div class="gallery-img-wrapper">
-                                <a href="view_images.php?category_master_id=${raw(r.category_master_id)}" target="_blank">
+                                <a href="view_images?category_master_id=${raw(r.category_master_id)}" target="_blank">
                                     <img src="assets/img/default_logo.jpg" alt="">
 
                                     <div class="gallery-overlay">

@@ -1,8 +1,10 @@
 // Assembles a page: its template from content/pages, the shared head/header/
 // footer from content/shell, and (for database pages) the slot values.
+// The Kannada site works the same way from content/kannada/.
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { dynamicPages } from '@/dynamic';
+import { kannadaPages } from '@/dynamic/kannada';
 import type { Raw } from './html';
 
 const CONTENT = join(process.cwd(), 'content');
@@ -22,21 +24,27 @@ function load(path: string): Promise<string | null> {
 
 export type Slots = Record<string, string | Raw>;
 export interface PageRequest { query: URLSearchParams }
+export type Site = 'en' | 'kn';
+
+const SITES = {
+  en: { dir: CONTENT, dynamic: dynamicPages },
+  kn: { dir: join(CONTENT, 'kannada'), dynamic: kannadaPages },
+};
 
 /** Returns the full HTML for a page, or null if there is no such page. */
-export async function renderPage(name: string, req: PageRequest): Promise<string | null> {
+export async function renderPage(name: string, req: PageRequest, site: Site = 'en'): Promise<string | null> {
   if (!NAME.test(name)) return null;
-  const template = await load(join(CONTENT, 'pages', `${name}.html`));
+  const { dir, dynamic } = SITES[site];
+  const template = await load(join(dir, 'pages', `${name}.html`));
   if (template == null) return null;
 
-  const [head, header, footer] = await Promise.all(
-    ['head', 'header', 'footer'].map(n => load(join(CONTENT, 'shell', `${n}.html`))));
-  let page = template
-    .replace('<!--shell:head-->', () => head ?? '')
-    .replace('<!--shell:header-->', () => header ?? '')
-    .replace('<!--shell:footer-->', () => footer ?? '');
+  // <!--shell:x--> is replaced by content/.../shell/x.html.
+  const shells = [...new Set([...template.matchAll(/<!--shell:([a-z]+)-->/g)].map(m => m[1]))];
+  const parts = await Promise.all(shells.map(n => load(join(dir, 'shell', `${n}.html`))));
+  let page = template;
+  shells.forEach((n, i) => { page = page.replace(`<!--shell:${n}-->`, () => parts[i] ?? ''); });
 
-  const dyn = dynamicPages[name];
+  const dyn = dynamic[name];
   if (dyn) {
     let slots: Slots;
     try {

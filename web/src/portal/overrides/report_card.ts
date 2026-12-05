@@ -257,6 +257,6 @@ export default async function run(c: Ctx): Promise<void> {
   const dest = c.path('progress_card/' + filename);
   if (!dest) throw new Error('progress_card folder is outside UPLOAD_ROOT');
   await saveFile(dest, await pdf.doc.save());
-  c.header(`Location:view_pdf.php?file=${filename}`);
+  c.header(`Location:view_pdf?file=${filename}`);
   c.exit();
 }

@@ -1,5 +1,5 @@
 // The member portal at /app, served by the converted pages in src/portal.
-// Used when PORTAL_ENGINE=next; otherwise next.config.ts sends /app to the PHP
+// The default for /app. With PORTAL_ENGINE=php (and LEGACY_ORIGIN), next.config.ts sends /app to the PHP
 // server and this route is never reached.
 import { handlePortal } from '@/portal/handler';
 

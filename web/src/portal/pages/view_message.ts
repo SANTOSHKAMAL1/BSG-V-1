@@ -76,7 +76,7 @@ export default async function run(c: Ctx): Promise<void> {
       c.echo(P.htmlspecialchars($.to_name));
       c.echo("</td>\r\n\t\t\t\t\t\t\t\t\t\t\t<td>");
       c.echo(P.htmlspecialchars(P.get($.records, "read_status")));
-      c.echo("</td>\r\n\t\t\t\t\t\t\t\t\t\t\t<td style=\"width:12%;padding:10px !important;\"><a href=\"scouts_guides_actions_file/scouts_guides_user_action.php?f=readMessage&internal_messages_id=");
+      c.echo("</td>\r\n\t\t\t\t\t\t\t\t\t\t\t<td style=\"width:12%;padding:10px !important;\"><a href=\"scouts_guides_actions_file/scouts_guides_user_action?f=readMessage&internal_messages_id=");
       c.echo(P.htmlspecialchars(P.get($.records, "internal_messages_id")));
       c.echo("\" style=\"background:#004185;color:#FFF;padding: 7px;border-radius: 5px;margin-right: 8px;\">Open Message</a></td>\r\n\t\t\t\t\t\t\t\t\t\t</tr>\r\n\t\t\t\t\t\t\t\t\t\t");
     }
