@@ -175,6 +175,10 @@ describe('routes', () => {
       const res = await GET(new Request('http://x/notice'), ctx('notice'));
       expect(res.status).toBe(503);
       expect((await GET(new Request('http://x/about_us'), ctx('about_us'))).status).toBe(200);
+      // The home page still shows, with empty circular boxes.
+      const home = await HOME(new Request('http://x/'));
+      expect(home.status).toBe(200);
+      expect(await home.text()).toContain('</html>');
     } finally { setDataSource(fixtureData); }
   });
 

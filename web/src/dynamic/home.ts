@@ -54,7 +54,14 @@ function split(all: Row[], circularName: string, year: string) {
 }
 
 export async function home(): Promise<Slots> {
-  const [circulars, headings] = await Promise.all([data().circulars(), data().scrollingHeadings()]);
+  // The home page must always show: if the database can't be reached, show it
+  // with empty circular boxes instead of an error page.
+  let circulars: Row[] = [], headings: Row[] = [];
+  try {
+    [circulars, headings] = await Promise.all([data().circulars(), data().scrollingHeadings()]);
+  } catch (e) {
+    console.error('[home] database unavailable, showing the page without circulars:', (e as Error).message);
+  }
   const year = currentYear();
   const boyGirl = split(circulars, 'Boy girl program', year);
   const adult = split(circulars, 'Adult training', year);
