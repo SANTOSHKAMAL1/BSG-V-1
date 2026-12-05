@@ -30,7 +30,7 @@ const FUNCTION_OVERRIDES = {
 // Fixes applied to the PHP source before converting: [file, find, replace].
 const SOURCE_FIXES = [
   // The Maps key was hard-coded; runtime/bridge.ts adds GOOGLE_MAPS_API_KEY.
-  ['scouts_guides_actions_file/scouts_guides_user_action.php', "$apiKey = 'AIzaSyDDpXwnCGLgnqps6vqJ3yznsj_77jeEm74';", "$apiKey = '';"],
+  ['scouts_guides_actions_file/scouts_guides_user_action.php', /\$apiKey = 'AIza[0-9A-Za-z_-]+';/, "$apiKey = '';"],
   // Assignment instead of comparison: every role took the local-association branch.
   ['scouts_guides_actions_file/scouts_guides_user_action.php', "if($role = 'local_association')", "if($role == 'local_association')"],
   // Same in the dashboard and report: every user ended up with role 'school'.
@@ -74,8 +74,9 @@ function convertFile(rel) {
   let src = readFileSync(join(APP, rel), 'utf8');
   for (const [file, find, replace] of SOURCE_FIXES) {
     if (file !== rel) continue;
-    if (!src.includes(find)) throw new Error(`source fix not found in ${rel}: ${find}`);
-    src = src.split(find).join(replace);
+    const found = typeof find === 'string' ? src.includes(find) : find.test(src);
+    if (!found) throw new Error(`source fix not found in ${rel}: ${find}`);
+    src = typeof find === 'string' ? src.split(find).join(replace) : src.replace(find, () => replace);
   }
   const overrides = FUNCTION_OVERRIDES[rel] ?? {};
   const ast = parser.parseCode(src, rel);
