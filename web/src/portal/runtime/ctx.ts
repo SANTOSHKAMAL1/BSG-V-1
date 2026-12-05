@@ -2,7 +2,7 @@
 // echo/header/exit, and the page's variables.
 import { randomUUID } from 'node:crypto';
 import { str, json_encode } from './php';
-import { diskPath, saveFile, exists, makeDir } from './files';
+import { uploadKey, saveFile, exists, makeDir } from './files';
 
 export class Exit extends Error {
   constructor() { super('exit'); }
@@ -99,16 +99,17 @@ export class Ctx {
   // ---------- files ----------
   async move_uploaded_file(tmpName: unknown, dest: unknown): Promise<boolean> {
     const f = this.tmp.get(str(tmpName));
-    const path = diskPath(this.scriptDir, str(dest));
-    if (!f || !path) return false;
-    await saveFile(path, f.data);
+    const key = uploadKey(this.scriptDir, str(dest));
+    if (!f || !key) return false;
+    await saveFile(key, f.data);
     this.tmp.delete(str(tmpName));
     return true;
   }
   uploaded(tmpName: unknown): UploadedFile | undefined { return this.tmp.get(str(tmpName)); }
-  file_exists(p: unknown) { return exists(diskPath(this.scriptDir, str(p))); }
-  mkdir(p: unknown) { return makeDir(diskPath(this.scriptDir, str(p))); }
-  path(p: unknown) { return diskPath(this.scriptDir, str(p)); }
+  file_exists(p: unknown) { return exists(uploadKey(this.scriptDir, str(p))); }
+  mkdir(p: unknown) { return makeDir(uploadKey(this.scriptDir, str(p))); }
+  /** The upload key for a PHP path (see files.ts). */
+  path(p: unknown) { return uploadKey(this.scriptDir, str(p)); }
 
   /** For AJAX helpers that echo JSON. */
   json(v: unknown) { this.headers.set('Content-Type', 'application/json'); this.echo(json_encode(v)); }

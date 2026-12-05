@@ -15,7 +15,9 @@ function db(): mysql.Pool {
     pool = mysql.createPool({
       host: DB_HOST || 'localhost', port: Number(DB_PORT || 3306),
       user: DB_USER, password: DB_PASSWORD ?? '', database: DB_NAME,
-      connectionLimit: 10, charset: 'utf8mb4',
+      // Each Vercel function instance has its own pool; keep it small there.
+      connectionLimit: Number(process.env.DB_POOL_SIZE || 10), charset: 'utf8mb4',
+      ...(process.env.DB_SSL === 'true' ? { ssl: { rejectUnauthorized: false } } : {}),
       typeCast: (field, next) => (field.type === 'GEOMETRY' ? next() : field.string()),
     });
   }

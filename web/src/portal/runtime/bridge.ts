@@ -10,7 +10,7 @@
 //  - changePassword only changes the signed-in user's own password, unless the
 //    signed-in user is super_admin (the PHP trusted a user_id from the form).
 import bcrypt from 'bcryptjs';
-import { readFile } from 'node:fs/promises';
+import { readUpload } from './files';
 import * as lib from '../lib';
 import { list, affected } from './db';
 import { str, date, strtotime } from './php';
@@ -117,10 +117,10 @@ class PhpDateTime {
 
 /** SpreadsheetReader: rows of the first sheet of an .xls/.xlsx file, as strings. */
 async function readSpreadsheet(c: Ctx, path: unknown): Promise<string[][]> {
-  const disk = c.path(path);
-  if (!disk) return [];
+  const data = await readUpload(c.path(path));
+  if (!data) return [];
   const XLSX = await import('xlsx');
-  const book = XLSX.read(await readFile(/*turbopackIgnore: true*/ disk), { type: 'buffer', cellDates: false });
+  const book = XLSX.read(data, { type: 'buffer', cellDates: false });
   const sheet = book.Sheets[book.SheetNames[0]];
   if (!sheet) return [];
   return XLSX.utils.sheet_to_json<string[]>(sheet, { header: 1, raw: false, defval: '', blankrows: false });
@@ -189,8 +189,8 @@ export async function fn(c: Ctx, name: string, args: unknown[]): Promise<any> {
     case 'file_get_contents': {
       const p = str(args[0]);
       if (!/^https?:\/\//i.test(p)) {
-        const disk = c.path(p);
-        return disk ? readFile(/*turbopackIgnore: true*/ disk, 'utf8').catch(() => false) : false;
+        const data = await readUpload(c.path(p));
+        return data ? data.toString('utf8') : false;
       }
       // Only the Maps geocoder is fetched (addEvent). Its key now comes from the
       // environment instead of the source code.

@@ -20,7 +20,7 @@ files are kept in the repository for reference only.
 | Request values shown on pages | Printed raw (e.g. `region_info.php?cubs=<script>…`) | HTML-escaped |
 | Contact / subscribe forms | PHP `mail()` | SMTP via nodemailer; subject can't inject mail headers |
 | Database down | PHP warnings in the page | Database pages answer 503 "try again"; other pages keep working |
-| Tests | none | 236 tests (`npm test`), plus 2 that compare every page with a saved copy of the live Kannada site |
+| Tests | none | 243 tests (`npm test`), plus 2 that compare every page with a saved copy of the live Kannada site |
 
 ## Kannada site (`/kannada`)
 
@@ -125,12 +125,53 @@ npm start                    # http://localhost:3000
 `npm run build`/`dev` first copy `../assets`, `../kannada`, `../comming_soon_page`
 and the root `.html` files into `public/` so images, CSS and JS keep their URLs.
 
-## Deploying
+## Deploying on Vercel
 
-Run it on any Node host (a VPS, Render, Railway, or a cPanel host with
-"Setup Node.js App") and point the domain at it. PHP is no longer needed.
+The site runs on Vercel as it is; three things live elsewhere because Vercel
+has no lasting disk and the PDFs are not in git:
 
-PDFs are not in git (they are too large), so copy these folders from the
-current server before building: `document/`, `kannada/document/` and the
-portal's uploads (`app/circular/`, `app/gallery/`, `app/progress_card/`, …, or
-point `UPLOAD_ROOT` at them).
+| What | Where |
+|---|---|
+| MySQL database | stays on the cPanel host (Remote MySQL) |
+| PDFs (`assets/`, `document/`, `kannada/document/`, 7.5 GB) and portal uploads made before the move | stay on the cPanel host; links are redirected to `FILES_ORIGIN` |
+| New portal uploads (gallery photos, circulars, progress cards, Excel imports) | Vercel Blob |
+
+**On the cPanel host**
+
+1. *Remote MySQL*: add `%` as an allowed host (Vercel has no fixed IP
+   addresses). Use a strong database password. Note the server's hostname
+   for `DB_HOST`.
+2. *Domains*: add a subdomain such as `files.bsgkarnataka.in` whose document
+   root is the current site folder (`public_html`). This keeps the PDFs and old
+   uploads reachable after the main domain moves to Vercel. It becomes
+   `FILES_ORIGIN`.
+3. Run `sql/001-portal-passwords.sql` in phpMyAdmin.
+
+**On Vercel**
+
+1. *Add New -> Project*, import the GitHub repository, set **Root Directory**
+   to `web` (leave "Include files outside the root directory" on: the build
+   copies `../assets`, `../kannada` and `../app/assets`).
+2. *Storage -> Create -> Blob*, connect it to the project. This adds
+   `BLOB_READ_WRITE_TOKEN`.
+3. *Settings -> Environment Variables*: `DB_HOST`, `DB_PORT`, `DB_USER`,
+   `DB_PASSWORD`, `DB_NAME`, `DB_POOL_SIZE=2`, `FILES_ORIGIN`,
+   `SESSION_SECRET`, `GOOGLE_MAPS_API_KEY` and the `SMTP_*` / `CONTACT_*` /
+   `SUBSCRIBE_*` values (see `.env.example`). Then redeploy.
+4. Try the `*.vercel.app` address: home page, a PDF, `/kannada/`, portal
+   login for each role.
+5. *Settings -> Domains*: add `bsgkarnataka.in` and `www.bsgkarnataka.in`,
+   and change only the **A/CNAME** records your DNS provider shows. Leave
+   the **MX** records alone so email keeps working.
+
+`vercel.json` runs the functions in Mumbai (`bom1`), close to the database.
+The login-attempt limit is kept per server instance, so on Vercel it is
+looser than on a single server.
+
+## Deploying elsewhere
+
+Any Node host also works (a VPS, Render, Railway, or a cPanel host with
+"Setup Node.js App"): `npm run build && npm start`. There, uploads are kept on
+disk under `UPLOAD_ROOT`, and PDFs can be copied next to the site instead of
+setting `FILES_ORIGIN`: `document/`, `kannada/document/`, the `assets/*.pdf`
+files and the portal's upload folders.
