@@ -1,0 +1,7 @@
+# PDF uploads/magazines (7.5 GB, many over GitHub's 100 MB limit)
+*.pdf
+# archives and server logs
+*.zip
+error_log
+# contains production database credentials
+app/scouts_guides_config_file/scouts_guides_db_connection_copy.php
