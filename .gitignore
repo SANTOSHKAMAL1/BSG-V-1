@@ -5,3 +5,4 @@
 error_log
 # contains production database credentials
 app/scouts_guides_config_file/scouts_guides_db_connection_copy.php
+.claude/
